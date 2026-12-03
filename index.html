@@ -1,0 +1,3749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafío Macroeconomía I — Ministerio de Hacienda (Partida 08) · Presupuesto 2026</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-navy: #0f2744;
+      --bg-navy-light: #1a3b66;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #f0fdfa;
+      --accent-green: #15803d;
+      --accent-green-soft: #f0fdf4;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fffbeb;
+      --accent-red: #b91c1c;
+      --accent-red-soft: #fef2f2;
+      --focus-ring: #2563eb;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Top Sticky Header & Navigation */
+    header.site-header {
+      background: var(--bg-navy);
+      color: #ffffff;
+      border-bottom: 4px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    nav.main-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav.main-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-success {
+      background: #047857;
+      color: #ffffff;
+      border-color: #065f46;
+    }
+    .btn-success:hover {
+      background: #065f46;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Main Container */
+    main.container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    section.card-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 86px;
+    }
+
+    .section-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h2.section-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+      line-height: 1.25;
+    }
+
+    h3.subsection-title {
+      margin: 22px 0 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+      border-left: 4px solid var(--accent-blue);
+      padding-left: 10px;
+    }
+
+    p.section-lead {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Metadata & Universe Banners */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .meta-value {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .universe-banner {
+      background: #f1f5f9;
+      border-left: 4px solid var(--bg-navy);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+    }
+
+    .universe-banner strong {
+      color: var(--bg-navy);
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.teal { border-top-color: var(--accent-teal); }
+    .kpi-card.green { border-top-color: var(--accent-green); }
+    .kpi-card.amber { border-top-color: var(--accent-amber); }
+    .kpi-card.red { border-top-color: var(--accent-red); }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-number {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Callouts & Thesis Boxes */
+    .callout {
+      border-radius: 8px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      margin: 14px 0;
+    }
+
+    .callout.info {
+      background: var(--accent-blue-soft);
+      border-color: #93c5fd;
+    }
+
+    .callout.teal {
+      background: var(--accent-teal-soft);
+      border-color: #99f6e4;
+    }
+
+    .callout.amber {
+      background: var(--accent-amber-soft);
+      border-color: #fcd34d;
+    }
+
+    .callout.green {
+      background: var(--accent-green-soft);
+      border-color: #86efac;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--bg-navy);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 190px;
+      flex: 1 1 210px;
+    }
+
+    .control-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      height: 28px;
+    }
+
+    /* Empty State Alert */
+    .empty-notice {
+      display: none;
+      background: var(--accent-amber-soft);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .empty-notice.visible {
+      display: flex;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      background: #e2e8f0;
+      color: var(--bg-navy);
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+    }
+
+    thead th.sortable:hover {
+      background: #cbd5e1;
+    }
+
+    thead th .sort-ind {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.78rem;
+      color: var(--accent-blue);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #e2e8f0;
+      transition: background 0.12s;
+    }
+
+    tbody tr.selectable {
+      cursor: pointer;
+    }
+
+    tbody tr.selectable:hover {
+      background: #f1f5f9;
+    }
+
+    tbody tr.selected-row {
+      background: #dbeafe !important;
+      outline: 2px solid var(--accent-blue);
+      outline-offset: -2px;
+    }
+
+    td {
+      padding: 9px 12px;
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    td.num, th.num {
+      text-align: right;
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    tfoot td {
+      background: #f1f5f9;
+      font-weight: 800;
+      border-top: 2px solid var(--border-strong);
+      color: var(--bg-navy);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-green {
+      background: var(--accent-green-soft);
+      color: #14532d;
+      border-color: #86efac;
+    }
+
+    .badge-red {
+      background: var(--accent-red-soft);
+      color: #7f1d1d;
+      border-color: #fca5a5;
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-soft);
+      color: #78350f;
+      border-color: #fcd34d;
+    }
+
+    .badge-blue {
+      background: var(--accent-blue-soft);
+      color: #1e3a8a;
+      border-color: #93c5fd;
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--bg-navy);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    /* Chart Container */
+    .chart-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--bg-navy);
+      margin: 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 640px;
+    }
+
+    /* Top 5 & Pareto Steps */
+    .pareto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pareto-step {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .pareto-step.threshold-reached {
+      border: 2px solid var(--accent-green);
+      background: var(--accent-green-soft);
+    }
+
+    /* Equations Styling (Clean HTML/CSS without LaTeX) */
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 7px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: var(--bg-navy);
+      overflow-x: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 4px;
+      font-size: 0.95em;
+    }
+
+    .frac > span.num {
+      border-bottom: 1.5px solid var(--bg-navy);
+      padding: 0 6px 2px;
+      display: block;
+    }
+
+    .frac > span.den {
+      padding: 2px 6px 0;
+      display: block;
+    }
+
+    /* Scenario Simulator Layout */
+    .sim-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    /* Two-column analytical grid */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .info-card h4 {
+      margin: 0 0 8px;
+      color: var(--bg-navy);
+      font-size: 1.02rem;
+    }
+
+    /* Findings Cards */
+    .finding-card {
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 18px;
+      background: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .finding-card.f2 { border-left-color: var(--accent-teal); }
+    .finding-card.f3 { border-left-color: var(--accent-amber); }
+
+    .finding-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .finding-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+
+    .finding-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .finding-sub {
+      background: var(--bg-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    /* Details / Accordion */
+    details.method-details {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #ffffff;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    details.method-details summary {
+      padding: 13px 16px;
+      font-weight: 800;
+      color: var(--bg-navy);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.method-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.method-details summary::after {
+      content: "+ Mostrar detalle";
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    details.method-details[open] summary::after {
+      content: "− Ocultar detalle";
+    }
+
+    .details-body {
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 7px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin: 10px 0 0;
+    }
+
+    footer.site-footer {
+      background: var(--bg-navy);
+      color: #cbd5e1;
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      border-top: 3px solid #3b82f6;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      section.card-section {
+        padding: 16px;
+      }
+      .kpi-number {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-eyebrow">Desafío Macroeconomía I · UCN Ciencias Empresariales · 100% Offline</span>
+        <h1 class="brand-title">Ministerio de Hacienda (Partida 08) — Presupuesto 2026</h1>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal de secciones">
+        <a href="#sec-inicio">1. Inicio y Síntesis</a>
+        <a href="#sec-nivel1">2. Nivel 1 (Capítulos)</a>
+        <a href="#sec-nivel2-ley">3. Nivel 2 (Aduanas) y Ley</a>
+        <a href="#sec-escenario-macro">4. Escenario y Macro</a>
+        <a href="#sec-hallazgos">5. Hallazgos</a>
+        <a href="#sec-datos-metodo">6. Datos, Validación e IA</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-reset-all" class="btn btn-outline-light btn-sm" title="Restablecer filtros, selecciones, ordenamientos y meta del escenario a 75,00%">
+          &#8634; Restablecer todo
+        </button>
+        <button type="button" id="btn-download-csv-top" class="btn btn-success btn-sm" title="Descargar pagos_hacienda_2026.csv idéntico a la base embebida">
+          &#11015; Descargar CSV final
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+    <!-- =========================================================
+         SECCIÓN 1: INICIO Y SÍNTESIS
+         ========================================================= -->
+    <section id="sec-inicio" class="card-section" aria-labelledby="title-sec-1">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 1 · Portada Ejecutiva y Síntesis</span>
+          <h2 id="title-sec-1" class="section-title">Análisis Interactivo del Presupuesto Ministerial 2026: Partida 08</h2>
+          <p class="section-lead">Exploración empírica de pagos efectivos (Presupuesto Abierto) y contraste legal con la Ley N° 21.796 de Presupuestos del Sector Público.</p>
+        </div>
+      </div>
+
+      <div class="meta-grid" role="region" aria-label="Metadatos administrativos y alcance del estudio">
+        <div class="meta-item">
+          <span class="meta-label">Institución Asignada</span>
+          <span class="meta-value">Ministerio de Hacienda — Partida 08</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Integrante del Grupo</span>
+          <span class="meta-value">Javier Rojas Miranda</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Cátedra y Equipo Docente</span>
+          <span class="meta-value">Macroeconomía I · Prof. Alberto Rojas Castro (Ayudantes: Tomás González y Paula Cifuentes)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Fecha de Descarga y Corte CSV</span>
+          <span class="meta-value">Descarga: 3 de diciembre de 2026, 12:02 PM · Corte acumulado: 31/10/2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Alcance Legal (Ley N° 21.796)</span>
+          <span class="meta-value">Págs. 251–288 PDF oficial · Gasto Inicial Bruto: $784.364.970 miles ($784.364.970.000)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Granularidad y Depuración</span>
+          <span class="meta-value">85 filas únicas (partida-capitulo-area) filtradas desde 1.467 filas del Gobierno Central</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Pagos Totales Acumulados (31/10/2026)</span>
+          <span class="kpi-number">$653.833.352.841</span>
+          <span class="kpi-sub">Equivale al <strong>83,36%</strong> del gasto inicial bruto autorizado ($784.364.970.000)</span>
+        </article>
+        <article class="kpi-card teal">
+          <span class="kpi-label">Transacciones de Pago (count)</span>
+          <span class="kpi-number">114.836</span>
+          <span class="kpi-sub">Promedio ministerial: <strong>$5.693.627,02</strong> por operación de pago</span>
+        </article>
+        <article class="kpi-card green">
+          <span class="kpi-label">Capítulos Consolidados (Nivel 1)</span>
+          <span class="kpi-number">12 capítulos</span>
+          <span class="kpi-sub">Mínimo <strong>5 capítulos</strong> alcanzan el 80,00% (acumulan <strong>85,18%</strong>)</span>
+        </article>
+        <article class="kpi-card amber">
+          <span class="kpi-label">Áreas / Unidades (Institución A)</span>
+          <span class="kpi-number">85 áreas totales</span>
+          <span class="kpi-sub">Institución A: <strong>Cap. 04 Aduanas</strong> (17 áreas · $104.448.342.310)</span>
+        </article>
+      </div>
+
+      <div class="callout info">
+        <h3 class="callout-title">&#9670; Conclusión Principal y Tesis Fiscal</h3>
+        <p style="margin:0;">
+          Al corte del 31 de octubre de 2026, la ejecución de caja de la Partida 08 asciende a <strong>$653.833.352.841</strong> (<strong>83,36%</strong> de la autorización inicial bruta de la Ley N° 21.796, pág. 252 del PDF oficial), exhibiendo una elevada concentración financiera en sus servicios recaudadores y fiscalizadores: <strong>5 de los 12 capítulos</strong> concentran el <strong>85,18%</strong> de los pagos, liderados por el Servicio de Impuestos Internos (<strong>42,93%</strong>) y el Servicio Nacional de Aduanas (<strong>15,97%</strong>). Desde la macroeconomía fiscal, el <strong>86,79%</strong> del presupuesto inicial corresponde a gasto directo en bienes, servicios e inversión pública (<strong>G</strong>), mientras que el <strong>13,21%</strong> restante corresponde a transferencias corrientes (<strong>TR</strong>, 2,35%) y operaciones financieras o movimientos internos (<strong>Íntegros al Fisco</strong> 9,84% y <strong>Servicio de la Deuda</strong> 1,02%) que no demandan producto corriente. En consecuencia, las tasas de pago frente a la ley inicial (desde <strong>36,64%</strong> en la CMF hasta <strong>108,58%</strong> en Tesorerías) no miden por sí solas eficiencia o atraso de gestión, sino diferencias de composición contable y modificaciones presupuestarias vigentes durante el ejercicio.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: EXPLORADOR DEL MINISTERIO (NIVEL 1)
+         ========================================================= -->
+    <section id="sec-nivel1" class="card-section" aria-labelledby="title-sec-2">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 2 · Nivel 1 de Análisis</span>
+          <h2 id="title-sec-2" class="section-title">Explorador del Ministerio de Hacienda (12 Capítulos)</h2>
+          <p class="section-lead">Distribución de pagos, transacciones y concentración acumulada por capítulo consolidado mediante código numérico.</p>
+        </div>
+        <button type="button" id="btn-reset-n1" class="btn btn-secondary btn-sm">&#8634; Restablecer Nivel 1</button>
+      </div>
+
+      <div class="universe-banner" role="note">
+        <span><strong>Universo:</strong> 12 capítulos consolidados de la Partida 08 (85 registros base).</span>
+        <span><strong>Denominador Participación (%):</strong> $653.833.352.841 (100,00% de pagos del Ministerio de Hacienda al 31/10/2026).</span>
+        <span><strong>Interacción:</strong> Haz clic en una fila o barra para destacar el capítulo.</span>
+      </div>
+
+      <div class="toolbar" role="search" aria-label="Filtros del explorador de capítulos">
+        <div class="control-group">
+          <label for="n1-search">Buscar capítulo (código o nombre)</label>
+          <input type="text" id="n1-search" placeholder="Ej. 03, Impuestos, Aduanas, CMF..." />
+        </div>
+        <div class="control-group">
+          <label for="n1-filter">Filtrar por grupo de concentración</label>
+          <select id="n1-filter">
+            <option value="all">Todos los capítulos (12)</option>
+            <option value="top5">Top 5 mayores pagos (85,18%)</option>
+            <option value="top4">Top 4 (79,27% — bajo umbral 80%)</option>
+            <option value="rest">Resto de capítulos (Posiciones 6 a 12)</option>
+          </select>
+        </div>
+        <div class="control-group" style="flex: 0 0 auto; min-width: auto;">
+          <button type="button" id="n1-clear-sel" class="btn btn-secondary">Limpiar selección</button>
+        </div>
+      </div>
+
+      <div id="n1-empty" class="empty-notice" role="status">
+        <span>&#9888; Ningún capítulo coincide con los criterios de búsqueda o filtro aplicados.</span>
+        <button type="button" id="n1-empty-reset" class="btn btn-secondary btn-sm">Restablecer filtros de Nivel 1</button>
+      </div>
+
+      <div id="n1-spotlight" class="callout teal" style="display:none;" aria-live="polite"></div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Gráfico Nivel 1: Pagos por Capítulo ($) y Participación Acumulada (%)</h3>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span> Top 5 (Alcanzan umbral 80,00%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span> Capítulos 6 al 12</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#b45309;"></span> Capítulo seleccionado</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#15803d;"></span> Línea referencia 80,00% acumulado</span>
+          </div>
+        </div>
+        <div class="svg-scroll">
+          <svg id="n1-chart" class="chart-svg" viewBox="0 0 920 410" role="img" aria-label="Gráfico de barras horizontales de pagos por capítulo del Ministerio de Hacienda"></svg>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="n1-table" aria-label="Tabla de Nivel 1: 12 capítulos del Ministerio de Hacienda">
+          <thead>
+            <tr>
+              <th class="center sortable" data-sort="rank" tabindex="0">Rank <span class="sort-ind">&#9650;</span></th>
+              <th class="center sortable" data-sort="capitulo" tabindex="0">Cód. <span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="nombre_capitulo" tabindex="0">Nombre del Capítulo (Estandarizado) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="areas" tabindex="0">Áreas <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="count" tabindex="0">Transacciones (count) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="sum" tabindex="0">Pagos Totales ($) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="pct" tabindex="0">Participación (%) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="cumPct" tabindex="0">Acumulado (%) <span class="sort-ind"></span></th>
+            </tr>
+          </thead>
+          <tbody id="n1-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">TOTAL MINISTERIO DE HACIENDA (PARTIDA 08 — 12 CAPÍTULOS)</td>
+              <td class="num">85</td>
+              <td class="num">114.836</td>
+              <td class="num">$653.833.352.841</td>
+              <td class="num">100,00%</td>
+              <td class="num">100,00%</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="callout green">
+        <h3 class="callout-title">&#9733; Ranking de los 5 Capítulos Mayores y Mínimo para Alcanzar el 80,00%</h3>
+        <p style="margin:0 0 10px;">
+          Ordenando los 12 capítulos de mayor a menor monto pagado, los <strong>4 primeros capítulos</strong> suman <strong>$518.298.771.878</strong>, lo que representa el <strong>79,27%</strong> del gasto ministerial (insuficiente por 0,73 puntos porcentuales). Al incorporar el quinto capítulo (<strong>Secretaría y Administración General de Hacienda</strong>, 5,91%), se alcanza el umbral requerido: se necesita un <strong>mínimo de 5 capítulos</strong> para superar el 80,00%, logrando un acumulado de <strong>$556.958.830.985 (85,18%)</strong>.
+        </p>
+        <div class="pareto-grid">
+          <div class="pareto-step">
+            <strong>#1 · Cap. 03 — SII</strong><br />
+            <span>$280.716.975.659 (42,93%)</span><br />
+            <small>Acumulado: <strong>42,93%</strong></small>
+          </div>
+          <div class="pareto-step">
+            <strong>#2 · Cap. 04 — Aduanas</strong><br />
+            <span>$104.448.342.310 (15,97%)</span><br />
+            <small>Acumulado: <strong>58,91%</strong></small>
+          </div>
+          <div class="pareto-step">
+            <strong>#3 · Cap. 05 — Tesorerías</strong><br />
+            <span>$88.581.291.908 (13,55%)</span><br />
+            <small>Acumulado: <strong>72,46%</strong></small>
+          </div>
+          <div class="pareto-step">
+            <strong>#4 · Cap. 31 — CMF</strong><br />
+            <span>$44.552.162.001 (6,81%)</span><br />
+            <small>Acumulado: <strong>79,27%</strong> (&lt; 80,00%)</small>
+          </div>
+          <div class="pareto-step threshold-reached">
+            <strong>#5 · Cap. 01 — Sec. y Adm. Gral.</strong><br />
+            <span>$38.660.059.107 (5,91%)</span><br />
+            <small>&#10004; Acumulado: <strong>85,18%</strong> (Umbral 80% alcanzado)</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: INSTITUCIÓN A (NIVEL 2) Y PAGOS VS. LEY
+         ========================================================= -->
+    <section id="sec-nivel2-ley" class="card-section" aria-labelledby="title-sec-3">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 3 · Nivel 2 (Institución A) y Contraste Legal</span>
+          <h2 id="title-sec-3" class="section-title">Explorador de Institución A (Cap. 04 Aduanas) y Comparación con Ley N° 21.796</h2>
+          <p class="section-lead">Desglose interno de las 17 áreas del Servicio Nacional de Aduanas, análisis del pago promedio por transacción y evaluación legal de los 12 capítulos.</p>
+        </div>
+        <button type="button" id="btn-reset-n2-ley" class="btn btn-secondary btn-sm">&#8634; Restablecer Nivel 2 y Ley</button>
+      </div>
+
+      <!-- SUBSECCIÓN 3A: NIVEL 2 -->
+      <h3 class="subsection-title">3.1 Nivel 2: Institución A — Capítulo 04: Servicio Nacional de Aduanas (17 Áreas)</h3>
+
+      <div class="callout info">
+        <p style="margin:0;">
+          <strong>Regla de selección de Institución A:</strong> Entre los 12 capítulos del Ministerio de Hacienda, solo tres poseen al menos 5 áreas: <strong>Cap. 04 Servicio Nacional de Aduanas</strong> (<strong>17 áreas</strong>; <strong>$104.448.342.310</strong>), Cap. 05 Servicio de Tesorerías (50 áreas; $88.581.291.908) y Cap. 01 Secretaría y Administración General (8 áreas; $38.660.059.107). Por registrar el mayor monto de pagos entre los elegibles, el <strong>Capítulo 04: Servicio Nacional de Aduanas</strong> es la <strong>Institución A</strong> (15,97% de los pagos y 42,34% de las transacciones del ministerio).
+        </p>
+      </div>
+
+      <div class="universe-banner" role="note">
+        <span><strong>Universo Nivel 2:</strong> 17 áreas del Capítulo 04 (Servicio Nacional de Aduanas).</span>
+        <span><strong>Denominador Participación (%):</strong> $104.448.342.310 (100,00% de pagos de Institución A) y 48.626 transacciones.</span>
+      </div>
+
+      <div class="toolbar" role="search" aria-label="Filtros de áreas de Institución A">
+        <div class="control-group">
+          <label for="n2-search">Buscar área aduanera (código o nombre)</label>
+          <input type="text" id="n2-search" placeholder="Ej. 99, Iquique, Arica, Los Andes..." />
+        </div>
+        <div class="control-group">
+          <label for="n2-filter">Filtrar por nivel de gestión</label>
+          <select id="n2-filter">
+            <option value="all">Todas las áreas del Cap. 04 (17)</option>
+            <option value="central">Nivel Central (Área 99 — Dirección Nacional)</option>
+            <option value="regional">Aduanas Regionales y Administraciones (16 áreas)</option>
+          </select>
+        </div>
+        <div class="control-group" style="flex: 0 0 auto; min-width: auto;">
+          <button type="button" id="n2-clear-sel" class="btn btn-secondary">Limpiar selección</button>
+        </div>
+      </div>
+
+      <div id="n2-empty" class="empty-notice" role="status">
+        <span>&#9888; Ningún área del Capítulo 04 coincide con la búsqueda o filtro seleccionado.</span>
+        <button type="button" id="n2-empty-reset" class="btn btn-secondary btn-sm">Restablecer filtros de Aduanas</button>
+      </div>
+
+      <div id="n2-spotlight" class="callout teal" style="display:none;" aria-live="polite"></div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h4 class="chart-title">Gráfico Nivel 2: Pagos por Área en Servicio Nacional de Aduanas (Cap. 04)</h4>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#0f766e;"></span> Área 99 Dirección Nacional (79,27%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#3b82f6;"></span> 16 Aduanas Regionales y Locales (20,73%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#b45309;"></span> Área seleccionada</span>
+          </div>
+        </div>
+        <div class="svg-scroll">
+          <svg id="n2-chart" class="chart-svg" viewBox="0 0 920 490" role="img" aria-label="Gráfico de barras horizontales de las 17 áreas del Servicio Nacional de Aduanas"></svg>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="n2-table" aria-label="Tabla Nivel 2: 17 áreas del Capítulo 04 Servicio Nacional de Aduanas">
+          <thead>
+            <tr>
+              <th class="center sortable" data-sort="rank" tabindex="0">Rank <span class="sort-ind">&#9650;</span></th>
+              <th class="center sortable" data-sort="area" tabindex="0">Cód. Área <span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="nombre_area" tabindex="0">Nombre del Área (nombre_area) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="count" tabindex="0">Transacciones (count) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="sum" tabindex="0">Pagos ($) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="pct" tabindex="0">Part. Cap. 04 (%) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="avg" tabindex="0">Pago Promedio ($/tx) <span class="sort-ind"></span></th>
+            </tr>
+          </thead>
+          <tbody id="n2-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">TOTAL INSTITUCIÓN A — CAPÍTULO 04: SERVICIO NACIONAL DE ADUANAS (17 ÁREAS)</td>
+              <td class="num">48.626</td>
+              <td class="num">$104.448.342.310</td>
+              <td class="num">100,00%</td>
+              <td class="num">$2.147.993,71</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="info-card">
+          <h4>&#9654; Área Dominante y Límite: Imputación Administrativa vs. Destino Final</h4>
+          <p style="margin:0 0 8px;">
+            El área <strong>99 — Dirección Nacional de Aduanas</strong> concentra <strong>$82.791.796.851 (79,27%)</strong> de los pagos del capítulo, equivalente a <strong>18,72 veces</strong> el gasto de la segunda unidad (<strong>07 — Dirección Regional Aduana Iquique</strong>, con $4.421.627.772 o <strong>4,23%</strong>) y casi cuatro veces la suma combinada de las 16 aduanas regionales y administraciones locales ($21.656.545.459 o <strong>20,73%</strong>).
+          </p>
+          <p style="margin:0; color:var(--text-secondary);">
+            <strong>Límite metodológico:</strong> Esta concentración refleja la centralización contable de pagos, no la ausencia operativa en fronteras. En el nivel central (Área 99) se imputan planillas nacionales de remuneraciones, contratos transversales de TI y compras mayores de activos no financieros (como escáneres móviles de inspección, equipos informáticos y vehículos del Subt. 29, pág. 271 del PDF oficial), mientras que las 16 aduanas regionales/locales registran gastos operativos descentralizados en puertos y pasos fronterizos (como las Avanzadas Aduaneras, pág. 273 del PDF oficial), aun cuando el equipamiento central opere físicamente en regiones.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h4>&#9654; Pago Promedio por Transacción: Universo, Cálculo e Interpretación</h4>
+          <p style="margin:0 0 8px;">
+            <strong>Universo 1 — Total Ministerio de Hacienda (Partida 08, 12 capítulos / 85 áreas):</strong><br />
+            <code>$653.833.352.841 / 114.836 transacciones</code> = <strong>$5.693.627,02 por transacción</strong>.
+          </p>
+          <p style="margin:0 0 8px;">
+            <strong>Universo 2 — Institución A (Cap. 04 Aduanas, 17 áreas):</strong><br />
+            <code>$104.448.342.310 / 48.626 transacciones</code> = <strong>$2.147.993,71 por transacción</strong> (desglosado en <strong>$14.995.797,29/tx</strong> en Dirección Nacional vs. <strong>$502.413,77/tx</strong> promedio en las 16 aduanas territoriales).
+          </p>
+          <p style="margin:0; color:var(--text-secondary);">
+            <strong>Significado y límites:</strong> Mide el monto monetario medio por operación o documento de pago registrado en Presupuesto Abierto (<code>sum / count</code>), <strong>no</strong> el monto percibido por persona beneficiaria ni el precio unitario de un bien. Así, SII (Cap. 03) registra apenas 623 pagos consolidados ($450.589.046,00/tx), mientras Aduanas ejecuta 48.626 operaciones descentralizadas de menor cuantía unitaria.
+          </p>
+        </div>
+      </div>
+
+      <!-- SUBSECCIÓN 3B: COMPARACIÓN LEGAL -->
+      <h3 class="subsection-title">3.2 Comparación Legal: Pagos CSV vs. Autorización Inicial Ley N° 21.796 (12 Capítulos)</h3>
+
+      <div class="universe-banner" role="note">
+        <span><strong>Universo Legal:</strong> 12 capítulos completos de la Partida 08 (incluyendo todos sus programas presupuestarios).</span>
+        <span><strong>Fórmula Tasa de Pagos:</strong> Pagos CSV ($) / (Ley en miles de $ &times; 1.000).</span>
+        <span><strong>Referente Analítico Fijo:</strong> 75,00% (diferencia expresada en puntos porcentuales, pp).</span>
+      </div>
+
+      <div class="toolbar" role="search" aria-label="Filtros de comparación legal">
+        <div class="control-group">
+          <label for="ley-search">Buscar capítulo en tabla legal</label>
+          <input type="text" id="ley-search" placeholder="Ej. 03, 31, Tesorerías, CMF..." />
+        </div>
+        <div class="control-group">
+          <label for="ley-filter">Filtrar por desempeño frente a referente (75,00%)</label>
+          <select id="ley-filter">
+            <option value="all">Todos los capítulos (12)</option>
+            <option value="above75">Sobre referente 75,00% (9 capítulos)</option>
+            <option value="below75">Bajo referente 75,00% (3 capítulos)</option>
+            <option value="over100">Sobre 100,00% presupuesto inicial (2 capítulos)</option>
+          </select>
+        </div>
+        <div class="control-group" style="flex: 0 0 auto; min-width: auto;">
+          <button type="button" id="ley-clear-sel" class="btn btn-secondary">Limpiar selección</button>
+        </div>
+      </div>
+
+      <div id="ley-empty" class="empty-notice" role="status">
+        <span>&#9888; Ningún capítulo coincide con el filtro legal aplicado.</span>
+        <button type="button" id="ley-empty-reset" class="btn btn-secondary btn-sm">Restablecer filtros legales</button>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h4 class="chart-title">Gráfico Comparación Legal: Tasa de Pagos (%) vs. Referente 75,00% y Techo Inicial 100,00%</h4>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#15803d;"></span> Tasa &ge; 75,00%</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#b91c1c;"></span> Tasa &lt; 75,00%</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#b45309;"></span> Referente fijo 75,00%</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0f2744;"></span> Techo inicial 100,00%</span>
+          </div>
+        </div>
+        <div class="svg-scroll">
+          <svg id="ley-chart" class="chart-svg" viewBox="0 0 920 410" role="img" aria-label="Gráfico de tasas de pago frente a la Ley N° 21.796"></svg>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="ley-table" aria-label="Tabla de comparación legal entre pagos CSV y Ley N° 21.796">
+          <thead>
+            <tr>
+              <th class="center sortable" data-sort="capitulo" tabindex="0">Cód. <span class="sort-ind">&#9650;</span></th>
+              <th class="sortable" data-sort="nombre" tabindex="0">Capítulo y Programas Incluidos en la Ley <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="pagos" tabindex="0">Pagos CSV ($) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="leyMiles" tabindex="0">Ley Inicial (Miles $) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="leyPesos" tabindex="0">Ley Inicial ($) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="tasa" tabindex="0">Tasa Pagos (%) <span class="sort-ind"></span></th>
+              <th class="num sortable" data-sort="diff75" tabindex="0">Dif. vs. 75,00% (pp) <span class="sort-ind"></span></th>
+              <th class="center">Pág. PDF Oficial (Resumen / Prog.)</th>
+            </tr>
+          </thead>
+          <tbody id="ley-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">TOTAL PARTIDA 08 — SUMA BRUTA 12 CAPÍTULOS (Pág. 252 PDF Oficial)</td>
+              <td class="num">$653.833.352.841</td>
+              <td class="num">784.364.970</td>
+              <td class="num">$784.364.970.000</td>
+              <td class="num">83,36%</td>
+              <td class="num">+8,36 pp</td>
+              <td class="center">Págs. 252, 254–255</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="callout amber">
+        <p style="margin:0; font-size:0.89rem;">
+          <strong>Advertencia contable y legal:</strong> El <strong>75,00%</strong> es un referente analítico del ejercicio y no una meta establecida por ley. Los pagos registrados en Presupuesto Abierto corresponden a salidas de caja efectivas al 31/10/2026 y <strong>no equivalen a gasto devengado</strong>; asimismo, las cifras de la Ley N° 21.796 representan el <strong>presupuesto inicial aprobado</strong> antes de modificaciones presupuestarias durante el año (suplementos o reasignaciones vía decretos de DIPRES), lo que explica tasas superiores al 100% en Tesorerías (108,58%) y DIPRES (104,42%).
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4: ESCENARIO INTERACTIVO Y ANÁLISIS MACROECONÓMICO
+         ========================================================= -->
+    <section id="sec-escenario-macro" class="card-section" aria-labelledby="title-sec-4">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 4 · Simulación y Vínculo con Macroeconomía I (36 pts)</span>
+          <h2 id="title-sec-4" class="section-title">Escenario Interactivo de Pagos y Análisis Macroeconómico Fiscal</h2>
+          <p class="section-lead">Simulador parametrizable desde el referente de 75,00% y análisis teórico de demanda agregada, multiplicador keynesiano, financiamiento y tesis fiscal.</p>
+        </div>
+        <button type="button" id="btn-reset-sim" class="btn btn-secondary btn-sm">&#8634; Restablecer Escenario (75,00%)</button>
+      </div>
+
+      <!-- SIMULADOR INTERACTIVO -->
+      <div class="sim-panel" role="region" aria-labelledby="sim-heading">
+        <h3 id="sim-heading" style="margin:0 0 8px; color:var(--bg-navy); font-size:1.15rem;">
+          &#9881; Simulador Interactivo de Meta Porcentual de Pagos (Parte en 75,00%)
+        </h3>
+        <p style="margin:0 0 14px; font-size:0.9rem; color:var(--text-secondary);">
+          Selecciona un capítulo con presupuesto legal identificado en la Ley N° 21.796 (págs. 251–288) y ajusta la meta porcentual (&alpha;) mediante el control deslizante o entrada numérica. La tabla de comparación legal de la Sección 3 mantiene fijo el referente de 75,00%.
+        </p>
+
+        <div class="sim-controls">
+          <div class="control-group">
+            <label for="sim-chapter">Capítulo con presupuesto legal identificado</label>
+            <select id="sim-chapter"></select>
+          </div>
+          <div class="control-group">
+            <label for="sim-slider">Meta porcentual simulada (&alpha; %): <strong id="sim-slider-val">75,00%</strong></label>
+            <input type="range" id="sim-slider" min="0" max="120" step="0.25" value="75" />
+          </div>
+          <div class="control-group" style="max-width: 180px;">
+            <label for="sim-input">Valor exacto meta (%)</label>
+            <input type="number" id="sim-input" min="0" max="150" step="0.01" value="75.00" />
+          </div>
+        </div>
+
+        <div class="preset-row" aria-label="Metas porcentuales rápidas">
+          <span style="font-size:0.82rem; font-weight:700; color:var(--text-secondary);">Referentes rápidos:</span>
+          <button type="button" class="btn btn-secondary btn-sm sim-preset" data-val="75">75,00% (Referente base)</button>
+          <button type="button" class="btn btn-secondary btn-sm sim-preset" data-val="83.36">83,36% (Promedio Partida 08)</button>
+          <button type="button" class="btn btn-secondary btn-sm sim-preset" data-val="90">90,00% (Escenario alto)</button>
+          <button type="button" class="btn btn-secondary btn-sm sim-preset" data-val="100">100,00% (Techo ley inicial)</button>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:14px;">
+          <div class="kpi-card">
+            <span class="kpi-label">Autorización Inicial Legal (L<sub>i</sub>)</span>
+            <span id="sim-kpi-ley" class="kpi-number">$134.730.933.000</span>
+            <span id="sim-kpi-ley-sub" class="kpi-sub">134.730.933 miles $ · Pág. 254 PDF oficial</span>
+          </div>
+          <div class="kpi-card teal">
+            <span class="kpi-label">Pagos Efectivos al 31/10/2026 (P<sub>i</sub>)</span>
+            <span id="sim-kpi-pagos" class="kpi-number">$104.448.342.310</span>
+            <span id="sim-kpi-pagos-sub" class="kpi-sub">Tasa observada: 77,52%</span>
+          </div>
+          <div class="kpi-card green">
+            <span class="kpi-label">Monto Objetivo Recalculado (M<sub>i</sub> = &alpha; &times; L<sub>i</sub>)</span>
+            <span id="sim-kpi-target" class="kpi-number">$101.048.199.750</span>
+            <span id="sim-kpi-target-sub" class="kpi-sub">Meta simulada: 75,00% del marco inicial</span>
+          </div>
+          <div id="sim-kpi-diff-card" class="kpi-card amber">
+            <span class="kpi-label">Brecha vs. Pagos Actuales (&Delta;P<sub>i</sub> = M<sub>i</sub> &minus; P<sub>i</sub>)</span>
+            <span id="sim-kpi-diff" class="kpi-number">-$3.400.142.560</span>
+            <span id="sim-kpi-diff-sub" class="kpi-sub">Diferencia de tasa: -2,52 pp (meta ya superada)</span>
+          </div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom:12px;">
+          <div class="chart-header">
+            <h4 class="chart-title">Comparación Visual del Escenario: Pagos Observados vs. Meta Simulada vs. Ley Inicial</h4>
+          </div>
+          <div class="svg-scroll">
+            <svg id="sim-chart" class="chart-svg" viewBox="0 0 920 135" role="img" aria-label="Barra comparativa del escenario simulado"></svg>
+          </div>
+        </div>
+
+        <div id="sim-analysis-note" class="callout" style="margin:0; background:#ffffff;" aria-live="polite"></div>
+      </div>
+
+      <!-- C1: DEMANDA AGREGADA -->
+      <h3 class="subsection-title">C1. Demanda Agregada (Y = C + I + G + XN) e Instrumentos de la Partida 08</h3>
+      <div class="eq-box" role="math" aria-label="Identidad macroeconómica de demanda agregada">
+        <span><strong>Identidad Contable:</strong> &nbsp; Y = C + I + G + XN</span>
+        <span>&nbsp;|&nbsp;</span>
+        <span><strong>Gasto Público Directo (G):</strong> &nbsp; G = Consumo Público (Subts. 21 + 22) + Inversión Pública Directa (Subt. 29)</span>
+      </div>
+      <p>
+        En las cuentas nacionales de economía abierta, el componente <strong>G</strong> incorpora tanto el consumo corriente del Gobierno General (remuneraciones e insumos operativos) como la <strong>inversión pública directa</strong> en formación bruta de capital fijo, excluyendo las transferencias corrientes/de capital (<strong>TR</strong>) y las operaciones financieras bajo la línea para evitar doble contabilización. Según el cuadro consolidado de Gastos de la Partida 08 (<strong>pág. 252 del PDF oficial</strong>), los <strong>$784.364.970 miles</strong> brutos se estructuran en tres canales económicos:
+      </p>
+      <div class="two-col-grid">
+        <div class="info-card">
+          <h4>1. Compras Directas e Inversión Pública (G = 86,79% del gasto bruto)</h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li><strong>Consumo público corriente ($650.046.589 miles; 82,87%):</strong> Subtítulo 21 <em>Gastos en Personal</em> ($525.558.751 miles; 67,00%) y Subtítulo 22 <em>Bienes y Servicios de Consumo</em> ($124.487.838 miles; 15,87%, pág. 252 PDF oficial). Actúa directamente sobre <strong>G</strong> y, vía salarios de las dotaciones autorizadas (e.g., 5.059 cupos en SII, pág. 269; 2.698 en Aduanas, pág. 271), sostiene el ingreso disponible y el consumo privado (<strong>C</strong>).</li>
+            <li><strong>Inversión pública directa ($30.716.836 miles; 3,92%):</strong> Subtítulo 29 <em>Adquisición de Activos No Financieros</em> (pág. 252 PDF oficial). Destacan dos instrumentos legales: (a) <strong>equipamiento tecnológico y escáneres móviles de fiscalización fronteriza en Aduanas</strong> (Cap. 04, Prog. 01, Subt. 29 por <strong>$15.542.388 miles</strong>, incluyendo $10.962.364 miles en máquinas y equipos y $2.723.428 miles en programas informáticos; pág. 271 PDF oficial), y (b) <strong>modernización informática del SII</strong> (Cap. 03, Prog. 01, Subt. 29 por <strong>$8.858.984 miles</strong>; pág. 269 PDF oficial). Ambos integran directamente <strong>G</strong> (inversión pública) y fortalecen la trazabilidad del comercio exterior (<strong>XN</strong>) y la recaudación.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>2. Transferencias (TR = 2,35%) y Operaciones Financieras / Internas (10,86%)</h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li><strong>Transferencias Corrientes (Subt. 24: $18.441.442 miles bruto / $18.351.442 miles neto; pág. 252):</strong> No entran directamente en <strong>G</strong>, sino que redistribuyen poder de compra hacia ejecutores externos o jurisdiccionales. Instrumentos destacados: aporte del <em>Programa Exportación de Servicios</em> a <strong>Fundación Chile</strong> (Cap. 01, Prog. 09, Subt. 24-08-005 por <strong>$1.159.875 miles</strong>; pág. 262 PDF oficial) para capital humano y servicios exportables (<strong>XN</strong>), transferencias a <strong>Tribunales Tributarios y Aduaneros y Tribunal de Contratación Pública</strong> (Cap. 01, Prog. 06, Subt. 24-03 por <strong>$11.979.671 miles</strong>; pág. 258 PDF oficial), y $90.000 miles transferidos desde SICEX (pág. 259) a Aduanas (pág. 271), neutros a nivel ministerial.</li>
+            <li><strong>Operaciones financieras y movimientos internos (sin impacto en G):</strong> Subtítulo 34 <em>Servicio de la Deuda</em> ($7.982.127 miles; 1,02%, incluyendo amortización de deuda externa en Cap. 01 Prog. 08 por $3.384.188 miles, pág. 260) y Subtítulo 25 <em>Íntegros al Fisco</em> ($77.164.248 miles; 9,84%, liderado por los excedentes de caja de la <strong>CMF</strong> en Cap. 31 por <strong>$68.299.469 miles</strong>, pág. 286 y Glosa 04, pág. 287).</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:10px;">
+        <strong>Límite contable:</strong> Los pagos del CSV miden flujos de caja desembolsados al 31/10/2026, mientras que la demanda agregada responde económicamente al momento del <strong>devengo</strong> (entrega del bien o prestación del servicio), dentro del marco autorizado por la Ley N° 21.796.
+      </p>
+
+      <!-- C2: MULTIPLICADOR KEYNESIANO -->
+      <h3 class="subsection-title">C2. Multiplicador Keynesiano y Mecánica del Escenario Simulado</h3>
+      <p>
+        Dado que ni el CSV de Presupuesto Abierto ni la Ley N° 21.796 contienen parámetros macroeconómicos estructurales (propensión marginal a consumir <em>c</em>, tasa impositiva efectiva <em>t</em> ni propensión marginal a importar <em>m</em>), se formula el <strong>multiplicador keynesiano simbólico de economía abierta</strong> sin inventar coeficientes:
+      </p>
+      <div class="eq-box" role="math" aria-label="Fórmulas del multiplicador keynesiano del gasto público y de las transferencias">
+        <span><strong>Equilibrio de corto plazo:</strong> &nbsp; Y = C<sub>0</sub> + c(1 &minus; t)Y + I<sub>0</sub> + G<sub>0</sub> + X<sub>0</sub> &minus; mY</span>
+        <span>&nbsp;&#8658;&nbsp;</span>
+        <span><strong>Multiplicador de G:</strong> &nbsp; k<sub>G</sub> = </span>
+        <span class="frac">
+          <span class="num">&Delta;Y</span>
+          <span class="den">&Delta;G</span>
+        </span>
+        <span> = </span>
+        <span class="frac">
+          <span class="num">1</span>
+          <span class="den">1 &minus; c(1 &minus; t) + m</span>
+        </span>
+        <span>&nbsp;|&nbsp;</span>
+        <span><strong>Multiplicador de TR:</strong> &nbsp; k<sub>TR</sub> = c &middot; k<sub>G</sub> &lt; k<sub>G</sub></span>
+      </div>
+      <ul style="font-size:0.92rem;">
+        <li><strong>Supuestos y condiciones de validez:</strong> (1) Precios rígidos y capacidad productiva ociosa en el corto plazo; (2) parámetros estables con 0 &lt; <em>c</em> &lt; 1, 0 &le; <em>t</em> &lt; 1 y <em>m</em> &ge; 0; (3) ausencia de efecto desplazamiento (<em>crowding-out</em>) sobre la inversión privada vía tasas de interés o apreciación cambiaria; y (4) política monetaria acomodaticia.</li>
+        <li><strong>Por qué &Delta;Pagos no equivale automáticamente a &Delta;G ni a &Delta;Y:</strong> Si al variar la meta &alpha; en el simulador se genera una brecha de pagos &Delta;P<sub>i</sub> = &alpha;&middot;L<sub>i</sub> &minus; P<sub>i</sub> (por ejemplo, en Cap. 04 Aduanas a 75,00% la brecha es -$3.400.142.560, mientras en Cap. 01 SAG a 75,00% es +$2.102.681.643), el impacto efectivo sobre el producto es <strong>&Delta;Y = k<sub>G</sub> &middot; (&theta;<sub>G</sub> &middot; &phi;<sub>dev</sub> &middot; &Delta;P<sub>i</sub>)</strong>, donde: (i) <strong>&theta;<sub>G</sub> &isin; [0,1]</strong> representa la proporción del capítulo que corresponde efectivamente a compras directas <strong>G</strong> (excluyendo Subt. 25 Íntegros al Fisco, Subt. 34 Deuda y Subt. 24 TR); (ii) <strong>&phi;<sub>dev</sub></strong> corrige el rezago entre pago de caja y devengo económico real; y (iii) el componente importado de equipos tecnológicos (e.g., escáneres aduaneros o licencias internacionales) filtra demanda hacia el exterior mediante <em>m</em>.</li>
+      </ul>
+
+      <!-- C3: FINANCIAMIENTO -->
+      <h3 class="subsection-title">C3. Financiamiento de la Partida 08 (Cuadro de Ingresos, Pág. 252 PDF Oficial)</h3>
+      <div class="table-wrap">
+        <table aria-label="Cuadro de Ingresos de la Partida 08 según Ley N° 21.796 pág. 252">
+          <thead>
+            <tr>
+              <th class="center">Subt.</th>
+              <th>Clasificación Económica de Ingresos (Pág. 252 PDF Oficial)</th>
+              <th class="num">Presupuesto Bruto (Miles $)</th>
+              <th class="num">Presupuesto Bruto ($)</th>
+              <th class="num">Peso Relativo (%)</th>
+              <th class="num">Presupuesto Neto (Miles $)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="center"><span class="code-pill">09</span></td>
+              <td><strong>Aporte Fiscal</strong> (Rentas Generales de la Nación — Tesoro Público)</td>
+              <td class="num">643.641.230</td>
+              <td class="num">$643.641.230.000</td>
+              <td class="num"><strong>82,06%</strong></td>
+              <td class="num">643.641.230</td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">08</span></td>
+              <td><strong>Otros Ingresos Corrientes</strong> (Liderado por CMF Cap. 31: $120.033.895 M$, pág. 286)</td>
+              <td class="num">135.756.805</td>
+              <td class="num">$135.756.805.000</td>
+              <td class="num"><strong>17,31%</strong></td>
+              <td class="num">135.756.805</td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">07</span></td>
+              <td><strong>Ingresos de Operación</strong> (ChileCompra pág. 276, CMF pág. 286, SII pág. 269, SCJ pág. 282)</td>
+              <td class="num">4.594.126</td>
+              <td class="num">$4.594.126.000</td>
+              <td class="num">0,59%</td>
+              <td class="num">4.594.126</td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">06</span></td>
+              <td><strong>Rentas de la Propiedad</strong> (CMF pág. 286, Aduanas pág. 271)</td>
+              <td class="num">269.051</td>
+              <td class="num">$269.051.000</td>
+              <td class="num">0,03%</td>
+              <td class="num">269.051</td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">05</span></td>
+              <td><strong>Transferencias Corrientes</strong> (Deduce $90.000 M$ intra-partida SICEX &rarr; Aduanas)</td>
+              <td class="num">90.170</td>
+              <td class="num">$90.170.000</td>
+              <td class="num">0,01%</td>
+              <td class="num">170</td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">15</span></td>
+              <td><strong>Saldo Inicial de Caja</strong></td>
+              <td class="num">13.518</td>
+              <td class="num">$13.518.000</td>
+              <td class="num">0,00%</td>
+              <td class="num">13.518</td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">12</span></td>
+              <td><strong>Recuperación de Préstamos</strong></td>
+              <td class="num">60</td>
+              <td class="num">$60.000</td>
+              <td class="num">0,00%</td>
+              <td class="num">60</td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">14</span></td>
+              <td><strong>Endeudamiento</strong> (Autorización simbólica ministerial)</td>
+              <td class="num">10</td>
+              <td class="num">$10.000</td>
+              <td class="num">0,00%</td>
+              <td class="num">10</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">TOTAL INGRESOS PARTIDA 08 — LEY N° 21.796 (Pág. 252 PDF Oficial)</td>
+              <td class="num">784.364.970</td>
+              <td class="num">$784.364.970.000</td>
+              <td class="num">100,00%</td>
+              <td class="num">784.274.970</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p style="font-size:0.92rem;">
+        <strong>Presupuesto inicial vs. percepción efectiva y financiamiento del escenario:</strong> El Ministerio de Hacienda se financia en un <strong>82,06%</strong> mediante <strong>Aporte Fiscal</strong> (Subt. 09, con cargo a impuestos generales del Tesoro Público) y en un <strong>17,31%</strong> por <strong>Otros Ingresos Corrientes</strong> (Subt. 08, principalmente aranceles y derechos de fiscalización de la CMF, pág. 286). Mientras el presupuesto inicial aprobado iguala ex ante ingresos y gastos ($784.274.970 miles netos, pág. 252), la percepción efectiva de caja varía con el ciclo económico. En el simulador, alcanzar metas de pago dentro del techo inicial (&alpha; &le; 100%) se financia mediante giros de tesorería contra el Aporte Fiscal ya autorizado; en cambio, superar el 100% del marco inicial (como ocurre en Tesorerías con 108,58% y DIPRES con 104,42%) exige <strong>modificaciones presupuestarias</strong> financiadas con reasignaciones interministeriales, mayor recaudación tributaria o endeudamiento soberano centralizado (con potencial efecto sobre el balance fiscal y las tasas de interés si no existen holguras estructurales).
+      </p>
+
+      <!-- C4: TESIS CENTRAL -->
+      <h3 class="subsection-title">C4. Tesis Central Fundamentada (Hechos, Hipótesis y Límites)</h3>
+      <div class="callout info">
+        <p style="margin:0 0 10px;">
+          <strong>Tesis Central:</strong> La ejecución presupuestaria del Ministerio de Hacienda al 31 de octubre de 2026 ($653.833.352.841; 83,36% de su autorización inicial bruta) revela una estructura institucional altamente concentrada (5 de 12 capítulos explican el 85,18% de los pagos) y orientada a compras directas de operación e inversión pública (<strong>G</strong> = 86,79%), pero sus tasas de ejecución frente a la Ley N° 21.796 no reflejan por sí solas eficiencia ni orientación cíclica, ya que están distorsionadas por partidas contables sin demanda de producto (como los Íntegros al Fisco de la CMF) y por ampliaciones presupuestarias vigentes durante el ejercicio.
+        </p>
+        <div class="finding-grid">
+          <div class="finding-sub">
+            <strong>&#10004; Hechos Verificados:</strong><br />
+            Cifras exactas del CSV al 31/10/2026 ($653.833.352.841; 114.836 tx; 85 áreas) y montos iniciales de la Ley N° 21.796 (págs. 251–288 PDF oficial, $784.364.970 miles brutos).
+          </div>
+          <div class="finding-sub">
+            <strong>&#9671; Hipótesis Interpretativas:</strong><br />
+            Las tasas superiores al 100% en Cap. 02 (104,42%) y Cap. 05 (108,58%) responden a decretos de suplementación/reasignación de DIPRES posteriores a la ley inicial y al calendario operativo de recaudación.
+          </div>
+          <div class="finding-sub">
+            <strong>&#9888; Límites Metodológicos:</strong><br />
+            Ausencia de parámetros estructurales (<em>c, t, m</em>) en las fuentes, desfase entre pago de caja y gasto devengado, y falta del presupuesto vigente actualizado al corte.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 5: HALLAZGOS Y CONCLUSIONES
+         ========================================================= -->
+    <section id="sec-hallazgos" class="card-section" aria-labelledby="title-sec-5">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 5 · Síntesis Empírica</span>
+          <h2 id="title-sec-5" class="section-title">Tres Hallazgos Principales Vinculados a Tablas y Gráficos</h2>
+          <p class="section-lead">Cada hallazgo articula evidencia cuantitativa verificada, interpretación económica y límites metodológicos.</p>
+        </div>
+      </div>
+
+      <article class="finding-card">
+        <div class="finding-header">
+          <h3 class="finding-title">Hallazgo 1: Asimetría entre concentración financiera y dispersión transaccional en el Ministerio</h3>
+          <button type="button" class="btn btn-secondary btn-sm jump-cap" data-cap="03">Ver Cap. 03 en Nivel 1 &rarr;</button>
+        </div>
+        <div class="finding-grid">
+          <div class="finding-sub">
+            <strong>Evidencia (Tabla y Gráfico Nivel 1):</strong> El <strong>Servicio de Impuestos Internos (Cap. 03)</strong> concentra el <strong>42,93%</strong> de los pagos ($280.716.975.659) en apenas <strong>623 transacciones</strong> (0,54% del total ministerial; promedio $450.589.046,00/tx). En contraste, <strong>Aduanas (Cap. 04)</strong> y <strong>Tesorerías (Cap. 05)</strong> ejecutan juntos el <strong>63,69%</strong> de las transacciones (73.134 operaciones) con el <strong>29,52%</strong> de los pagos.
+          </div>
+          <div class="finding-sub">
+            <strong>Interpretación Económica:</strong> Refleja modelos operativos opuestos: mientras el SII consolida pagos institucionales centralizados de alta cuantía unitaria, Aduanas y Tesorerías operan redes territoriales desconcentradas (17 y 50 áreas respectivamente) con alta frecuencia de giros operativos cotidianos.
+          </div>
+          <div class="finding-sub">
+            <strong>Límite:</strong> La variable <code>count</code> contabiliza documentos u operaciones de pago en el sistema financiero público y <strong>no</strong> mide cobertura de contribuyentes ni número de funcionarios remunerados.
+          </div>
+        </div>
+      </article>
+
+      <article class="finding-card f2">
+        <div class="finding-header">
+          <h3 class="finding-title">Hallazgo 2: Centralización administrativa frente a despliegue territorial en Institución A (Aduanas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm jump-area" data-area="099">Ver Área 99 en Nivel 2 &rarr;</button>
+        </div>
+        <div class="finding-grid">
+          <div class="finding-sub">
+            <strong>Evidencia (Tabla y Gráfico Nivel 2):</strong> En el <strong>Capítulo 04</strong>, la <strong>Dirección Nacional de Aduanas (Área 99)</strong> absorbe el <strong>79,27%</strong> de los recursos ($82.791.796.851; promedio $14.995.797,29/tx), superando en <strong>18,72 veces</strong> a la segunda unidad (Aduana Iquique, 4,23%). Las 16 aduanas regionales y administraciones locales suman el <strong>20,73%</strong> ($21.656.545.459), pero concentran el <strong>88,65%</strong> de las transacciones (43.105 operaciones).
+          </div>
+          <div class="finding-sub">
+            <strong>Interpretación Económica:</strong> La gestión financiera aduanera centraliza las remuneraciones nacionales, contratos tecnológicos e inversión de capital (Subt. 29 por $15.542.388 miles, pág. 271 PDF oficial), dejando en las direcciones regionales el gasto operativo corriente de fronteras y puertos (pág. 273 PDF oficial).
+          </div>
+          <div class="finding-sub">
+            <strong>Límite:</strong> El registro presupuestario por unidad administrativa pagadora (Área 99) no equivale al destino geográfico final donde operan físicamente los escáneres, vehículos y sistemas informáticos adquiridos.
+          </div>
+        </div>
+      </article>
+
+      <article class="finding-card f3">
+        <div class="finding-header">
+          <h3 class="finding-title">Hallazgo 3: Sesgo contable de las tasas legales por Íntegros al Fisco y ampliaciones presupuestarias</h3>
+          <button type="button" class="btn btn-secondary btn-sm jump-ley" data-cap="31">Ver Cap. 31 en Tabla Legal &rarr;</button>
+        </div>
+        <div class="finding-grid">
+          <div class="finding-sub">
+            <strong>Evidencia (Tabla y Gráfico Comparación Legal):</strong> La <strong>Comisión para el Mercado Financiero (Cap. 31)</strong> exhibe la menor tasa de pagos del ministerio (<strong>36,64%</strong>; &minus;38,36 pp frente a 75,00%), mientras que <strong>Tesorerías (108,58%)</strong> y <strong>DIPRES (104,42%)</strong> superan el 100% de su autorización inicial.
+          </div>
+          <div class="finding-sub">
+            <strong>Interpretación Económica:</strong> En la CMF, el <strong>56,18%</strong> de su presupuesto inicial ($68.299.489 miles; pág. 286 PDF oficial) corresponde a <strong>Subtítulo 25: Íntegros al Fisco</strong> (traspasos trimestrales de excedentes de caja al Tesoro Público según Glosa 04, pág. 287); al aislar su presupuesto operativo ($53.279.006 miles), su razón de pagos sube a <strong>83,62%</strong>.
+          </div>
+          <div class="finding-sub">
+            <strong>Límite:</strong> Comparar pagos efectivos contra la ley inicial sin disponer de los decretos de modificación presupuestaria vigente impide atribuir tasas &gt;100% a sobregiro ilegal o tasas &lt;75% a ineficiencia operativa.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 6: DATOS Y MÉTODO (VALIDACIONES V1-V5 Y BITÁCORA IA)
+         ========================================================= -->
+    <section id="sec-datos-metodo" class="card-section" aria-labelledby="title-sec-6">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 6 · Trazabilidad, Validaciones V1–V5 y Control de IA</span>
+          <h2 id="title-sec-6" class="section-title">Datos, Metodología, Batería de Validaciones y Bitácora de IA</h2>
+          <p class="section-lead">Documentación completa del proceso de depuración, descarga directa del CSV idéntico a la base embebida, 5 validaciones auditadas y registro de uso de IA (Dimensión D).</p>
+        </div>
+        <button type="button" id="btn-download-csv-sec6" class="btn btn-success">
+          &#11015; Descargar CSV final (pagos_hacienda_2026.csv)
+        </button>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="info-card">
+          <h4>&#9632; Base Original vs. Base Depurada (8 Columnas Oficiales)</h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li><strong>Descarga original (Presupuesto Abierto):</strong> 1.467 filas del Gobierno Central descargadas el 3 de diciembre de 2026 a las 12:02 PM (corte acumulado al 31/10/2026).</li>
+            <li><strong>Base depurada (<code>pagos_hacienda_2026.csv</code>):</strong> 85 filas filtradas correspondientes a <code>partida = 08</code> (una fila por combinación única <code>partida-capitulo-area</code>) con las 8 columnas exactas: <code>partida</code>, <code>capitulo</code>, <code>area</code>, <code>nombre_partida</code>, <code>nombre_capitulo</code>, <code>nombre_area</code>, <code>count</code>, <code>sum</code>.</li>
+            <li><strong>Ajuste documentado:</strong> Agrupación por código numérico <code>capitulo</code> y estandarización de tildes en <code>nombre_capitulo</code> para los capítulos <code>01</code> (<em>Secretaría y Administración General de Hacienda</em>), <code>02</code> (<em>Dirección de Presupuestos</em>) y <code>05</code> (<em>Servicio de Tesorerías</em>), consolidando 12 capítulos sin fragmentación.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>&#9632; Fuentes Oficiales, Unidades Monetarias y Regla de Paginación</h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem;">
+            <li><strong>Pagos efectivos:</strong> Portal Presupuesto Abierto (<code>presupuestoabierto.gob.cl</code>), expresados en <strong>pesos chilenos ($)</strong> corrientes.</li>
+            <li><strong>Autorización legal inicial:</strong> Ley N° 21.796 de Presupuestos del Sector Público Año 2026, Partida 08 Ministerio de Hacienda, expresada en <strong>miles de pesos</strong> (multiplicada por 1.000 para conciliación en pesos).</li>
+            <li><strong>Regla exacta de citación PDF:</strong> El extracto legal de 38 páginas corresponde exactamente a las <strong>páginas 251 a 288 del PDF oficial</strong> (páginas impresas 239 a 276; fórmula: <code>página del recorte + 250 = página PDF oficial</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BATERÍA DE 5 VALIDACIONES -->
+      <h3 class="subsection-title">Batería de 5 Validaciones Obligatorias (V1 a V5)</h3>
+      <div class="table-wrap">
+        <table aria-label="Batería de 5 validaciones obligatorias V1 a V5">
+          <thead>
+            <tr>
+              <th class="center">Código</th>
+              <th>Validación Ejecutada</th>
+              <th>Criterio / Fórmula de Verificación</th>
+              <th>Resultado Exacto Obtenido</th>
+              <th class="center">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="center"><span class="code-pill">V1</span></td>
+              <td><strong>Conciliación Nivel 2 vs. Institución A</strong></td>
+              <td>Suma de pagos y transacciones de las 17 áreas del Cap. 04 frente al total agregado de Institución A.</td>
+              <td><strong>$104.448.342.310</strong> = $104.448.342.310 (dif. $0); <strong>48.626</strong> = 48.626 tx (dif. 0).</td>
+              <td class="center"><span class="badge badge-green">&#10004; APROBADA</span></td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">V2</span></td>
+              <td><strong>Conciliación 12 Capítulos vs. CSV Filtrado (85 filas)</strong></td>
+              <td>Suma de los 12 capítulos consolidados frente a las 85 filas filtradas tras estandarizar tildes en Caps. 01, 02 y 05.</td>
+              <td><strong>$653.833.352.841</strong> = $653.833.352.841 (dif. $0); <strong>114.836</strong> = 114.836 tx; 12 capítulos únicos.</td>
+              <td class="center"><span class="badge badge-green">&#10004; APROBADA</span></td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">V3</span></td>
+              <td><strong>Duplicados y Valores Vacíos</strong></td>
+              <td>Verificación de filas duplicadas, llaves compuestas (<code>partida-capitulo-area</code>) repetidas y celdas nulas en 85 &times; 8 = 680 celdas.</td>
+              <td><strong>0</strong> filas duplicadas; <strong>0</strong> llaves compuestas repetidas; <strong>0</strong> celdas vacías o nulas.</td>
+              <td class="center"><span class="badge badge-green">&#10004; APROBADA</span></td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">V4</span></td>
+              <td><strong>Conversión de Unidades (Ley vs. CSV)</strong></td>
+              <td>Ley en miles de $ &times; 1.000 = Ley en pesos corrientes ($) para los 12 capítulos y total Partida 08 (pág. 252 PDF oficial).</td>
+              <td>784.364.970 miles $ &times; 1.000 = <strong>$784.364.970.000 pesos</strong> (conciliado programa a programa).</td>
+              <td class="center"><span class="badge badge-green">&#10004; APROBADA</span></td>
+            </tr>
+            <tr>
+              <td class="center"><span class="code-pill">V5</span></td>
+              <td><strong>Participaciones y Efecto de Redondeo</strong></td>
+              <td>Suma exacta de participaciones = 100,00% y verificación de discrepancia por presentación a 2 decimales.</td>
+              <td>Nivel 1: suma exacta = <strong>100,000000%</strong>; suma redondeada a 2 dec. = <strong>99,99%</strong> (&minus;0,01 pp por redondeo individual). Nivel 2: <strong>100,00%</strong>.</td>
+              <td class="center"><span class="badge badge-green">&#10004; APROBADA</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BITÁCORA DE USO Y CONTROL DE IA (DIMENSIÓN D) -->
+      <h3 class="subsection-title">Declaración y Bitácora de Uso y Control de Inteligencia Artificial (Dimensión D — 10 pts)</h3>
+
+      <details class="method-details" open>
+        <summary>D1. Trazabilidad: Herramientas, Encargos y Vínculo con Decisiones Metodológicas</summary>
+        <div class="details-body">
+          <ul style="margin:0; padding-left:18px; font-size:0.92rem;">
+            <li><strong>Herramientas empleadas:</strong> Se empleó <strong>Gemini</strong> como asistente técnico en una arquitectura de trabajo en dos fases (Fase 1 de auditoría contable/macroeconómica y Fase 2 de generación de código frontend autocontenido), junto con <strong>Python (<code>pandas</code>) y Excel</strong> para la depuración inicial de la base, cálculo independiente de agregados y verificación cruzada contra la Ley N° 21.796.</li>
+            <li><strong>Resumen de encargos realizados:</strong> (1) Filtrado y normalización del CSV original de Presupuesto Abierto (1.467 filas del Gobierno Central &rarr; 85 filas de Partida 08); (2) Extracción y suma programa por programa de los cuadros de Ingresos y Gastos de la Ley N° 21.796 (págs. 251–288 del PDF oficial); (3) Ejecución de batería de validaciones V1–V5 y formulación simbólica del multiplicador keynesiano; y (4) Codificación de la aplicación web 100% offline en <code>index.html</code>.</li>
+            <li><strong>Vínculo de resultados concretos con decisiones metodológicas:</strong>
+              <ol style="margin-top:6px;">
+                <li>Al auditar los valores únicos de <code>nombre_capitulo</code> en la descarga original, se detectaron variantes tipográficas con y sin tilde en los capítulos <code>01</code>, <code>02</code> y <code>05</code> que fragmentaban las sumas por nombre; esto llevó a <strong>agrupar estrictamente por código numérico <code>capitulo</code></strong> y estandarizar las etiquetas oficiales.</li>
+                <li>Al contrastar los cuadros resumen de las págs. 254–255 del PDF oficial con las fichas individuales de las págs. 256–288, se comprobó que los capítulos <code>01</code> (7 programas), <code>02</code> (2 programas), <code>04</code> (1 programa + subprograma Avanzadas Aduaneras) y <code>07</code> (2 programas) dividen su presupuesto en múltiples programas; ello determinó <strong>extraer y sumar todos los programas de cada capítulo</strong> antes de calcular las tasas de pago.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="method-details" open>
+        <summary>D2. Tres Comprobaciones Documentadas (Fuente, Operación, Resultado y Contraste)</summary>
+        <div class="details-body">
+          <ol style="margin:0; padding-left:18px; font-size:0.92rem; display:flex; flex-direction:column; gap:10px;">
+            <li>
+              <strong>Comprobación de Suma (Nivel 2 — Institución A):</strong><br />
+              <em>Fuente:</em> Archivo depurado <code>pagos_hacienda_2026.csv</code> (17 filas con <code>capitulo = 04</code>).<br />
+              <em>Operación:</em> Suma aritmética de la columna <code>sum</code> para las 17 áreas del Servicio Nacional de Aduanas ($82.791.796.851 + $4.421.627.772 + &hellip; + $41.913.588).<br />
+              <em>Resultado:</em> <strong>$104.448.342.310</strong> (y 48.626 transacciones en <code>count</code>).<br />
+              <em>Contraste:</em> Concilia con diferencia $0 frente al subtotal del Capítulo 04 en la tabla de Nivel 1 y representa el 15,97% de los $653.833.352.841 totales del Ministerio de Hacienda.
+            </li>
+            <li>
+              <strong>Comprobación de Conversión Monetaria (Ley N° 21.796 a Pesos):</strong><br />
+              <em>Fuente:</em> Ley N° 21.796 de Presupuestos 2026, Cuadro Resumen de Capítulos (pág. 254 del PDF oficial) y ficha del Capítulo 03, Programa 01 (pág. 269 del PDF oficial).<br />
+              <em>Operación:</em> Multiplicación de la autorización inicial de Gastos del Servicio de Impuestos Internos (287.070.226 miles de pesos) por 1.000.<br />
+              <em>Resultado:</em> <strong>$287.070.226.000 pesos</strong>.<br />
+              <em>Contraste:</em> Verificado contra el único programa del Cap. 03 (pág. 269), permitiendo comparar en idéntica escala monetaria con los pagos efectivos del CSV.
+            </li>
+            <li>
+              <strong>Comprobación de Tasa de Pagos (Capítulo 03 — SII):</strong><br />
+              <em>Fuente:</em> Pagos efectivos del Cap. 03 en <code>pagos_hacienda_2026.csv</code> ($280.716.975.659) y autorización legal convertida a pesos ($287.070.226.000, págs. 254 y 269 del PDF oficial).<br />
+              <em>Operación:</em> Cociente ($280.716.975.659 / $287.070.226.000) &times; 100.<br />
+              <em>Resultado:</em> <strong>97,79%</strong> (valor exacto: 97,786865%), equivalente a <strong>+22,79 puntos porcentuales</strong> sobre el referente del 75,00%.<br />
+              <em>Contraste:</em> Verificado mediante cálculo independiente en Python y JavaScript, confirmando el liderazgo en ejecución absoluta del SII dentro de su marco legal inicial.
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="method-details" open>
+        <summary>D3. Contraste de Cálculo e Interpretación con las Fuentes Originales</summary>
+        <div class="details-body">
+          <ul style="margin:0; padding-left:18px; font-size:0.92rem; display:flex; flex-direction:column; gap:8px;">
+            <li>
+              <strong>Contraste de cálculo (<code>count</code> vs. personas beneficiarias):</strong> Los <strong>114.836</strong> registros acumulados en la columna <code>count</code> de <code>pagos_hacienda_2026.csv</code> corresponden estrictamente al número de documentos u operaciones de pago procesadas hasta el 31/10/2026. Al contrastar esta cifra con las dotaciones máximas autorizadas en las glosas de la Ley N° 21.796 (e.g., 5.059 funcionarios en SII [pág. 269] y 2.698 en Aduanas [pág. 271]), se confirma que <code>count</code> mide frecuencia administrativa de giros contables y <strong>no</strong> cantidad de personas beneficiarias ni trabajadores contratados.
+            </li>
+            <li>
+              <strong>Contraste de interpretación económica (Subtítulos 24 y 25 vs. G):</strong> Una lectura mecánica de la tasa de pagos del Capítulo 31 (Comisión para el Mercado Financiero, 36,64%) sugeriría una subejecución severa; sin embargo, al revisar su presupuesto por subtítulo en la Ley N° 21.796 (pág. 286 del PDF oficial y Glosa 04 en pág. 287), se comprueba que <strong>$68.299.489 miles</strong> (56,18% de su presupuesto) corresponden a <strong>Subtítulo 25: Íntegros al Fisco</strong> (reintegros trimestrales de excedentes de caja al Servicio de Tesorerías), los cuales no constituyen compras directas de bienes y servicios (<strong>G</strong>). Asimismo, las <strong>Transferencias Corrientes</strong> (Subtítulo 24, $18.441.442 miles bruto en pág. 252) redistribuyen recursos hacia ejecutores externos o intra-gobierno sin integrar directamente el consumo o inversión del gobierno central.
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="method-details" open>
+        <summary>D4. Registro de Decisiones: Corrección, Rechazo y Conservación</summary>
+        <div class="details-body">
+          <ul style="margin:0; padding-left:18px; font-size:0.92rem; display:flex; flex-direction:column; gap:8px;">
+            <li>
+              <strong>Correcciones ejecutadas:</strong> (1) Se corrigió el desfase de 12 páginas entre la numeración impresa del libro (págs. 239–276) y la numeración del documento PDF oficial (págs. 251–288), aplicando sistemáticamente la fórmula <code>página del recorte + 250 = página PDF oficial</code> en todas las tablas y análisis; (2) Se corrigieron alteraciones de delimitadores (<code>;</code> y <code>,</code>) producidas al abrir el CSV en Excel, regenerando <code>pagos_hacienda_2026.csv</code> mediante Python en codificación UTF-8 limpia con separador coma estándar (<code>,</code>).
+            </li>
+            <li>
+              <strong>Rechazos fundamentados:</strong> (1) Se rechazó el uso de librerías externas cargadas por CDN (Chart.js, Bootstrap, MathJax o Google Fonts) y llamadas a APIs externas, garantizando operación <strong>100% offline</strong> en GitHub Pages; (2) Se rechazó asignar valores numéricos inventados a los parámetros del multiplicador keynesiano (<em>c, t, m</em>) al no constar en las fuentes adjuntas.
+            </li>
+            <li>
+              <strong>Conservaciones verificadas:</strong> (1) Se conservó íntegra la estructura de <strong>8 columnas y 85 filas</strong> de <code>pagos_hacienda_2026.csv</code> incrustada en memoria para que el botón de descarga exporte un archivo idéntico al adjunto en el formulario; (2) Se conservaron las cifras brutas de todos los programas de la Ley N° 21.796 ($784.364.970 miles de pesos) y el referente analítico inicial de <strong>75,00%</strong> en el simulador.
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="method-details">
+        <summary>Código de Cálculo y Auditoría Verificada (Fórmulas JavaScript / Python)</summary>
+        <div class="details-body">
+          <p style="margin:0 0 8px; font-size:0.88rem; color:var(--text-secondary);">
+            Resumen de las funciones deterministas ejecutadas sobre la constante embebida <code>RAW_CSV_ROWS</code> (85 registros) y <code>LEY_CAPITULOS</code> (12 capítulos, págs. 252–288 PDF oficial):
+          </p>
+          <pre class="code-block">// Validación y agregación determinista en memoria (idéntica a auditoría Python)
+const totalPagos = RAW_CSV_ROWS.reduce((acc, r) =&gt; acc + r.sum, 0);     // $653.833.352.841
+const totalTx    = RAW_CSV_ROWS.reduce((acc, r) =&gt; acc + r.count, 0);   // 114.836 transacciones
+const tasaLegal  = (pagosPesos / (leyMiles * 1000)) * 100;              // % respecto ley inicial
+const diff75pp   = tasaLegal - 75.00;                                   // puntos porcentuales
+const metaPesos  = Math.round((leyMiles * 1000) * (metaPct / 100));     // escenario interactivo
+const brecha     = metaPesos - pagosPesos;                              // diferencia vs. pagos</pre>
+        </div>
+      </details>
+
+      <details class="method-details">
+        <summary>Vista Previa de la Base Embebida (85 Filas · pagos_hacienda_2026.csv)</summary>
+        <div class="details-body">
+          <p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
+            Esta tabla muestra directamente las 85 filas embebidas en JavaScript desde las cuales se genera el archivo descargable <code>pagos_hacienda_2026.csv</code>:
+          </p>
+          <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
+            <table aria-label="Vista previa de las 85 filas embebidas de pagos_hacienda_2026.csv">
+              <thead>
+                <tr>
+                  <th class="center">partida</th>
+                  <th class="center">capitulo</th>
+                  <th class="center">area</th>
+                  <th>nombre_partida</th>
+                  <th>nombre_capitulo</th>
+                  <th>nombre_area</th>
+                  <th class="num">count</th>
+                  <th class="num">sum</th>
+                </tr>
+              </thead>
+              <tbody id="raw-preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Desafío de Macroeconomía I · Análisis Interactivo del Presupuesto Ministerial 2026</strong> — Ministerio de Hacienda (Partida 08)
+    </div>
+    <div style="margin-top:4px; font-size:0.8rem; color:#94a3b8;">
+      Autor: Javier Rojas Miranda · Fuentes: Presupuesto Abierto (corte 31/10/2026, descarga 03/12/2026) y Ley N° 21.796 (págs. 251–288 PDF oficial) · Recurso 100% autocontenido y offline.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. BASE DE DATOS EMBEBIDA EXACTA (85 FILAS, 8 COLUMNAS OFICIALES)
+      //    Idéntica byte a byte a pagos_hacienda_2026.csv (UTF-8, separador coma)
+      // =========================================================================
+      const RAW_CSV_ROWS = [
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "SECRETARÍA Y ADMINISTRACIÓN GENERAL HACIENDA",
+    "count": 6507,
+    "sum": 9809690986
+  },
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "002",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "UNIDAD ADMINISTRADORA DE TRIBUNALES TRIBUTARIOS Y ADUANEROS",
+    "count": 5191,
+    "sum": 12266817077
+  },
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "003",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "PROYECTO SISTEMA INTEGRADO DE COMERCIO EXTERIOR",
+    "count": 225,
+    "sum": 2296146922
+  },
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "004",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "PROGRAMA DE MODERNIZACION DEL SECTOR PUBLICO",
+    "count": 803,
+    "sum": 2519771659
+  },
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "005",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "PROGRAMA DE APOYO A LOS SERVICIOS DE EXPORTACIÓN",
+    "count": 198,
+    "sum": 2250821215
+  },
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "009",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "COMISION NACIONAL DE LA PRODUCTIVIDAD",
+    "count": 271,
+    "sum": 771730841
+  },
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "011",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "LABORATORIO DE GOBIERNO",
+    "count": 415,
+    "sum": 1254173820
+  },
+  {
+    "partida": "08",
+    "capitulo": "01",
+    "area": "012",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE HACIENDA",
+    "nombre_area": "SECRETARÍA DE GOBIERNO DIGITAL",
+    "count": 460,
+    "sum": 7490906587
+  },
+  {
+    "partida": "08",
+    "capitulo": "02",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "DIRECCIÓN DE PRESUPUESTOS",
+    "nombre_area": "DIRECCIÓN DE PRESUPUESTOS",
+    "count": 969,
+    "sum": 21822947265
+  },
+  {
+    "partida": "08",
+    "capitulo": "02",
+    "area": "002",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "DIRECCIÓN DE PRESUPUESTOS",
+    "nombre_area": "PROGRAMA 02 SIGFE",
+    "count": 230,
+    "sum": 4377042481
+  },
+  {
+    "partida": "08",
+    "capitulo": "03",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE IMPUESTOS INTERNOS",
+    "nombre_area": "SERVICIO IMPUESTOS INTERNOS",
+    "count": 623,
+    "sum": 280716975659
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "003",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA ARICA",
+    "count": 8838,
+    "sum": 2843712105
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "007",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA IQUIQUE",
+    "count": 6397,
+    "sum": 4421627772
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "010",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "ADMINISTRACIÓN ADUANA TOCOPILLA",
+    "count": 163,
+    "sum": 41913588
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "014",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA ANTOFAGASTA",
+    "count": 1875,
+    "sum": 1031937831
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "017",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "ADMINISTRACIÓN ADUANA CHAÑARAL",
+    "count": 601,
+    "sum": 129067170
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "025",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA COQUIMBO",
+    "count": 444,
+    "sum": 125879488
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "033",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "ADMINISTRACIÓN ADUANA LOS ANDES",
+    "count": 4436,
+    "sum": 2470405113
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "034",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA VALPARAÍSO",
+    "count": 2901,
+    "sum": 949893898
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "039",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "ADMINISTRACIÓN ADUANA SAN ANTONIO",
+    "count": 2172,
+    "sum": 577482750
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "048",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA METROPOLITANA",
+    "count": 4588,
+    "sum": 2621707817
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "055",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA TALCAHUANO",
+    "count": 2864,
+    "sum": 1559173666
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "067",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "ADMINISTRACIÓN ADUANA OSORNO",
+    "count": 1777,
+    "sum": 938407895
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "069",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA PUERTO MONTT",
+    "count": 1974,
+    "sum": 948674085
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "070",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "ADMINISTRACIÓN ADUANA PUERTO AYSÉN",
+    "count": 721,
+    "sum": 549005013
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "083",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA COYHAIQUE",
+    "count": 817,
+    "sum": 745831113
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "092",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN REGIONAL ADUANA PUNTA ARENAS",
+    "count": 2537,
+    "sum": 1701826155
+  },
+  {
+    "partida": "08",
+    "capitulo": "04",
+    "area": "099",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO NACIONAL DE ADUANAS",
+    "nombre_area": "DIRECCIÓN NACIONAL DE ADUANAS",
+    "count": 5521,
+    "sum": 82791796851
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE IQUIQUE",
+    "count": 362,
+    "sum": 170628144
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "002",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE ARICA",
+    "count": 407,
+    "sum": 39246757
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "003",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE ANTOFAGASTA",
+    "count": 370,
+    "sum": 69674116
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "004",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE CALAMA",
+    "count": 121,
+    "sum": 112575650
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "005",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE COPIAPÓ",
+    "count": 468,
+    "sum": 53284178
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "006",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE VALLENAR",
+    "count": 241,
+    "sum": 61613269
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "007",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE LA SERENA",
+    "count": 374,
+    "sum": 78310915
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "008",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE OVALLE",
+    "count": 197,
+    "sum": 21545280
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "009",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE ILLAPEL",
+    "count": 177,
+    "sum": 47962351
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "010",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE VALPARAÍSO",
+    "count": 485,
+    "sum": 83670674
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "011",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE LA LIGUA",
+    "count": 205,
+    "sum": 30709401
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "012",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE QUILLOTA",
+    "count": 234,
+    "sum": 26060997
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "013",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE SAN FELIPE",
+    "count": 398,
+    "sum": 72442213
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "014",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE SAN ANTONIO",
+    "count": 325,
+    "sum": 55534264
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "015",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE RANCAGUA",
+    "count": 1207,
+    "sum": 75746031
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "016",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE SAN FERNANDO",
+    "count": 378,
+    "sum": 72068022
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "017",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE TALCA",
+    "count": 496,
+    "sum": 63607801
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "018",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE CURICO",
+    "count": 363,
+    "sum": 53127642
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "019",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE LINARES",
+    "count": 549,
+    "sum": 49287542
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "021",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE CAUQUENES",
+    "count": 134,
+    "sum": 25869380
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "022",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE CONCEPCIÓN",
+    "count": 1255,
+    "sum": 108427386
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "023",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE CHILLÁN",
+    "count": 1055,
+    "sum": 47326596
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "024",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE LEBU",
+    "count": 226,
+    "sum": 23251973
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "025",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE LOS ÁNGELES",
+    "count": 332,
+    "sum": 37090566
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "026",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE TEMUCO",
+    "count": 1554,
+    "sum": 119979920
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "027",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORER��A PROVINCIAL DE ANGOL",
+    "count": 322,
+    "sum": 56221047
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "028",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE PUERTO MONTT",
+    "count": 716,
+    "sum": 97844027
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "029",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE VALDIVIA",
+    "count": 372,
+    "sum": 45335104
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "030",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE OSORNO",
+    "count": 335,
+    "sum": 50711526
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "031",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE CASTRO",
+    "count": 170,
+    "sum": 32914081
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "032",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE COYHAIQUE",
+    "count": 357,
+    "sum": 64612706
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "033",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL DE PUNTA ARENAS",
+    "count": 380,
+    "sum": 105381333
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "034",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL METROPOLITANA",
+    "count": 874,
+    "sum": 92813444
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "035",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DEL MAIPO",
+    "count": 270,
+    "sum": 56960277
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "036",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL SANTIAGO ORIENTE",
+    "count": 794,
+    "sum": 521989120
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "037",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL SANTIAGO PONIENTE",
+    "count": 769,
+    "sum": 260351246
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "038",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE MAIPÚ",
+    "count": 372,
+    "sum": 43407035
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "039",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "ADMINISTRACIÓN DE REMUNERACIONES",
+    "count": 1500,
+    "sum": 69841620616
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "041",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA GENERAL",
+    "count": 2030,
+    "sum": 14563778302
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "042",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE ÑUÑOA",
+    "count": 495,
+    "sum": 106410990
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "043",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE LA FLORIDA",
+    "count": 474,
+    "sum": 198849872
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "044",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERIA PROVINCIAL DE MELIPILLA",
+    "count": 132,
+    "sum": 30738855
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "045",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERIA PROVINCIAL DE VIÑA DEL MAR",
+    "count": 483,
+    "sum": 193177476
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "046",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERIA PROVINCIAL DE RANCO",
+    "count": 174,
+    "sum": 40510623
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "047",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL DE VILLA ALEMANA",
+    "count": 234,
+    "sum": 70665203
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "049",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL COQUIMBO",
+    "count": 216,
+    "sum": 55901815
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "050",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERIA PROVINCIAL TALCAHUANO",
+    "count": 213,
+    "sum": 86385710
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "051",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA PROVINCIAL LAS CONDES",
+    "count": 471,
+    "sum": 183501036
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "052",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "TESORERÍA REGIONAL SUR",
+    "count": 384,
+    "sum": 166748605
+  },
+  {
+    "partida": "08",
+    "capitulo": "05",
+    "area": "053",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SERVICIO DE TESORERÍAS",
+    "nombre_area": "ADMINISTRACIÓN COBRANZA PREJUDICIAL",
+    "count": 58,
+    "sum": 15420791
+  },
+  {
+    "partida": "08",
+    "capitulo": "07",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "DIRECCIÓN DE COMPRAS Y CONTRATACIÓN PÚBLICA",
+    "nombre_area": "DIRECCIÓN DE COMPRAS Y CONTRATACIÓN PÚBLICA",
+    "count": 2927,
+    "sum": 15085725887
+  },
+  {
+    "partida": "08",
+    "capitulo": "15",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "DIRECCIÓN NACIONAL DEL SERVICIO CIVIL",
+    "nombre_area": "DIRECCIÓN NACIONAL DEL SERVICIO CIVIL",
+    "count": 1769,
+    "sum": 12688909314
+  },
+  {
+    "partida": "08",
+    "capitulo": "16",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "UNIDAD DE ANÁLISIS FINANCIERO",
+    "nombre_area": "UNIDAD DE ANALISIS FINANCIERO",
+    "count": 1567,
+    "sum": 4271139012
+  },
+  {
+    "partida": "08",
+    "capitulo": "17",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "SUPERINTENDENCIA DE CASINOS DE JUEGO",
+    "nombre_area": "SUPERINTENDENCIA DE CASINOS DE JUEGO",
+    "count": 923,
+    "sum": 4583976325
+  },
+  {
+    "partida": "08",
+    "capitulo": "30",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "CONSEJO DE DEFENSA DEL ESTADO",
+    "nombre_area": "CONSEJO DE DEFENSA DEL ESTADO",
+    "count": 15483,
+    "sum": 29947153761
+  },
+  {
+    "partida": "08",
+    "capitulo": "31",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "COMISIÓN PARA EL MERCADO FINANCIERO",
+    "nombre_area": "COMISIÓN PARA EL MERCADO FINANCIERO",
+    "count": 2339,
+    "sum": 44552162001
+  },
+  {
+    "partida": "08",
+    "capitulo": "33",
+    "area": "001",
+    "nombre_partida": "MINISTERIO DE HACIENDA",
+    "nombre_capitulo": "DEFENSORÍA DEL CONTRIBUYENTE",
+    "nombre_area": "DEFENSORÍA DEL CONTRIBUYENTE",
+    "count": 802,
+    "sum": 4097627811
+  }
+];
+
+      // =========================================================================
+      // 2. DATOS OFICIALES LEY N° 21.796 (PÁGS. 251-288 PDF OFICIAL)
+      // =========================================================================
+      const LEY_CAPITULOS = [
+        {
+          capitulo: "01",
+          nombre: "Secretaría y Administración General",
+          programas: "Progs. 01, 06, 07, 08, 09, 11 y 12",
+          leyMiles: 54350321,
+          pagResumen: "254",
+          pagProgramas: "256, 258, 259, 260, 262, 263, 264"
+        },
+        {
+          capitulo: "02",
+          nombre: "Dirección de Presupuestos",
+          programas: "Progs. 01 y 02 (SIGFE)",
+          leyMiles: 25091298,
+          pagResumen: "254",
+          pagProgramas: "266, 268"
+        },
+        {
+          capitulo: "03",
+          nombre: "Servicio de Impuestos Internos",
+          programas: "Prog. 01",
+          leyMiles: 287070226,
+          pagResumen: "254",
+          pagProgramas: "269"
+        },
+        {
+          capitulo: "04",
+          nombre: "Servicio Nacional de Aduanas",
+          programas: "Prog. 01 y Subprog. Avanzadas Aduaneras",
+          leyMiles: 134730933,
+          pagResumen: "254",
+          pagProgramas: "271, 273"
+        },
+        {
+          capitulo: "05",
+          nombre: "Servicio de Tesorerías",
+          programas: "Prog. 01",
+          leyMiles: 81584202,
+          pagResumen: "254",
+          pagProgramas: "274"
+        },
+        {
+          capitulo: "07",
+          nombre: "Dirección de Compras y Contratación Pública",
+          programas: "Progs. 01 y 02",
+          leyMiles: 19817298,
+          pagResumen: "254",
+          pagProgramas: "276, 278"
+        },
+        {
+          capitulo: "15",
+          nombre: "Dirección Nacional del Servicio Civil",
+          programas: "Prog. 01",
+          leyMiles: 13542670,
+          pagResumen: "255",
+          pagProgramas: "279"
+        },
+        {
+          capitulo: "16",
+          nombre: "Unidad de Análisis Financiero",
+          programas: "Prog. 01",
+          leyMiles: 5768783,
+          pagResumen: "255",
+          pagProgramas: "281"
+        },
+        {
+          capitulo: "17",
+          nombre: "Superintendencia de Casinos de Juego",
+          programas: "Prog. 01",
+          leyMiles: 5104347,
+          pagResumen: "255",
+          pagProgramas: "282"
+        },
+        {
+          capitulo: "30",
+          nombre: "Consejo de Defensa del Estado",
+          programas: "Prog. 01",
+          leyMiles: 30872068,
+          pagResumen: "255",
+          pagProgramas: "284"
+        },
+        {
+          capitulo: "31",
+          nombre: "Comisión para el Mercado Financiero",
+          programas: "Prog. 01",
+          leyMiles: 121578495,
+          pagResumen: "255",
+          pagProgramas: "286"
+        },
+        {
+          capitulo: "33",
+          nombre: "Defensoría del Contribuyente",
+          programas: "Prog. 01",
+          leyMiles: 4854329,
+          pagResumen: "255",
+          pagProgramas: "288"
+        }
+      ];
+
+      // =========================================================================
+      // 3. FORMATEADORES NUMÉRICOS (ESTÁNDAR CHILENO / DOS DECIMALES)
+      // =========================================================================
+      const fmtInt = (n) => Math.round(n).toLocaleString("es-CL");
+      const fmtCLP = (n) => {
+        const sign = n < 0 ? "-" : "";
+        return sign + "$" + Math.abs(Math.round(n)).toLocaleString("es-CL");
+      };
+      const fmtSignedCLP = (n) => {
+        const sign = n > 0 ? "+" : (n < 0 ? "-" : "");
+        return sign + "$" + Math.abs(Math.round(n)).toLocaleString("es-CL");
+      };
+      const fmtDec = (n, d = 2) => n.toLocaleString("es-CL", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d
+      });
+      const fmtPct = (n) => fmtDec(n, 2) + "%";
+      const fmtSignedPP = (n) => {
+        const sign = n > 0 ? "+" : (n < 0 ? "-" : "");
+        return sign + fmtDec(Math.abs(n), 2) + " pp";
+      };
+      const fmtShortCLP = (n) => {
+        const abs = Math.abs(n);
+        const sign = n < 0 ? "-" : "";
+        if (abs >= 1e9) return sign + "$" + fmtDec(abs / 1e9, 1) + " mil M";
+        if (abs >= 1e6) return sign + "$" + fmtDec(abs / 1e6, 1) + " M";
+        return fmtCLP(n);
+      };
+
+      const normalizeText = (str) =>
+        String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "")
+          .trim();
+
+      const announce = (msg) => {
+        const el = document.getElementById("live-announcer");
+        if (el) el.textContent = msg;
+      };
+
+      // =========================================================================
+      // 4. PROCESAMIENTO DE NIVEL 1, NIVEL 2 Y COMPARACIÓN LEGAL
+      // =========================================================================
+      const TOTAL_MINISTERIO_SUM = RAW_CSV_ROWS.reduce((s, r) => s + r.sum, 0);
+      const TOTAL_MINISTERIO_COUNT = RAW_CSV_ROWS.reduce((s, r) => s + r.count, 0);
+
+      // Nivel 1: Agrupación por código numérico capitulo
+      const capMap = new Map();
+      RAW_CSV_ROWS.forEach((r) => {
+        if (!capMap.has(r.capitulo)) {
+          capMap.set(r.capitulo, {
+            capitulo: r.capitulo,
+            nombre_capitulo: r.nombre_capitulo,
+            areas: 0,
+            count: 0,
+            sum: 0
+          });
+        }
+        const item = capMap.get(r.capitulo);
+        item.areas += 1;
+        item.count += r.count;
+        item.sum += r.sum;
+      });
+
+      const NIVEL1_DATA = Array.from(capMap.values()).sort((a, b) => b.sum - a.sum);
+      let runningSum = 0;
+      NIVEL1_DATA.forEach((c, idx) => {
+        c.rank = idx + 1;
+        c.pct = (c.sum / TOTAL_MINISTERIO_SUM) * 100;
+        runningSum += c.sum;
+        c.cumSum = runningSum;
+        c.cumPct = (runningSum / TOTAL_MINISTERIO_SUM) * 100;
+      });
+
+      // Nivel 2: Institución A (Capítulo 04: Servicio Nacional de Aduanas)
+      const cap04Rows = RAW_CSV_ROWS.filter((r) => r.capitulo === "04").sort((a, b) => b.sum - a.sum);
+      const TOTAL_CAP04_SUM = cap04Rows.reduce((s, r) => s + r.sum, 0);
+      const TOTAL_CAP04_COUNT = cap04Rows.reduce((s, r) => s + r.count, 0);
+
+      const NIVEL2_DATA = cap04Rows.map((r, idx) => ({
+        rank: idx + 1,
+        area: r.area,
+        nombre_area: r.nombre_area,
+        count: r.count,
+        sum: r.sum,
+        pct: (r.sum / TOTAL_CAP04_SUM) * 100,
+        avg: r.sum / r.count,
+        isCentral: r.area === "099"
+      }));
+
+      // Comparación Legal: 12 Capítulos
+      const LEY_DATA = LEY_CAPITULOS.map((l) => {
+        const capInfo = capMap.get(l.capitulo);
+        const pagos = capInfo ? capInfo.sum : 0;
+        const leyPesos = l.leyMiles * 1000;
+        const tasa = (pagos / leyPesos) * 100;
+        const diff75 = tasa - 75.0;
+        return {
+          ...l,
+          pagos,
+          leyPesos,
+          tasa,
+          diff75
+        };
+      });
+
+      // =========================================================================
+      // 5. ESTADO INTERACTIVO DE LA APLICACIÓN
+      // =========================================================================
+      const state = {
+        n1: { search: "", filter: "all", sortCol: "rank", sortDir: "asc", selectedCap: null },
+        n2: { search: "", filter: "all", sortCol: "rank", sortDir: "asc", selectedArea: null },
+        ley: { search: "", filter: "all", sortCol: "capitulo", sortDir: "asc", selectedCap: null },
+        sim: { capitulo: "04", metaPct: 75.0 }
+      };
+
+      // =========================================================================
+      // 6. RENDERIZADO NIVEL 1 (TABLA + SVG PARETO + SPOTLIGHT)
+      // =========================================================================
+      function getFilteredNivel1() {
+        const q = normalizeText(state.n1.search);
+        let list = NIVEL1_DATA.filter((d) => {
+          const matchesText =
+            !q ||
+            normalizeText(d.capitulo).includes(q) ||
+            normalizeText(d.nombre_capitulo).includes(q);
+          if (!matchesText) return false;
+          if (state.n1.filter === "top5") return d.rank <= 5;
+          if (state.n1.filter === "top4") return d.rank <= 4;
+          if (state.n1.filter === "rest") return d.rank > 5;
+          return true;
+        });
+
+        const col = state.n1.sortCol;
+        const dir = state.n1.sortDir === "asc" ? 1 : -1;
+        list = [...list].sort((a, b) => {
+          if (typeof a[col] === "string") return a[col].localeCompare(b[col], "es") * dir;
+          return (a[col] - b[col]) * dir;
+        });
+        return list;
+      }
+
+      function renderNivel1() {
+        const list = getFilteredNivel1();
+        const tbody = document.getElementById("n1-tbody");
+        const emptyBox = document.getElementById("n1-empty");
+        const spotlight = document.getElementById("n1-spotlight");
+
+        tbody.innerHTML = "";
+        if (list.length === 0) {
+          emptyBox.classList.add("visible");
+          announce("Sin resultados en la tabla de capítulos.");
+        } else {
+          emptyBox.classList.remove("visible");
+        }
+
+        list.forEach((d) => {
+          const tr = document.createElement("tr");
+          tr.className = "selectable" + (state.n1.selectedCap === d.capitulo ? " selected-row" : "");
+          tr.setAttribute("tabindex", "0");
+          tr.setAttribute("role", "button");
+          tr.setAttribute("aria-pressed", state.n1.selectedCap === d.capitulo ? "true" : "false");
+
+          const toggleSelect = () => {
+            state.n1.selectedCap = state.n1.selectedCap === d.capitulo ? null : d.capitulo;
+            renderNivel1();
+          };
+
+          tr.addEventListener("click", toggleSelect);
+          tr.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleSelect();
+            }
+          });
+
+          const rankBadge = d.rank <= 5
+            ? `<span class="badge badge-blue">#${d.rank}</span>`
+            : `<span class="badge">#${d.rank}</span>`;
+
+          tr.innerHTML = `
+            <td class="center">${rankBadge}</td>
+            <td class="center"><span class="code-pill">${d.capitulo}</span></td>
+            <td><strong>${d.nombre_capitulo}</strong></td>
+            <td class="num">${d.areas}</td>
+            <td class="num">${fmtInt(d.count)}</td>
+            <td class="num"><strong>${fmtCLP(d.sum)}</strong></td>
+            <td class="num">${fmtPct(d.pct)}</td>
+            <td class="num">${fmtPct(d.cumPct)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        // Update Spotlight
+        if (state.n1.selectedCap) {
+          const sel = NIVEL1_DATA.find((x) => x.capitulo === state.n1.selectedCap);
+          if (sel) {
+            const leyRef = LEY_DATA.find((l) => l.capitulo === sel.capitulo);
+            spotlight.style.display = "block";
+            spotlight.innerHTML = `
+              <h4 class="callout-title">&#128269; Capítulo Seleccionado: [${sel.capitulo}] ${sel.nombre_capitulo} (Ranking #${sel.rank} de 12)</h4>
+              <p style="margin:0; font-size:0.9rem;">
+                <strong>Pagos efectivos:</strong> ${fmtCLP(sel.sum)} (<strong>${fmtPct(sel.pct)}</strong> del Ministerio) &nbsp;|&nbsp;
+                <strong>Transacciones:</strong> ${fmtInt(sel.count)} (promedio ${fmtCLP(sel.sum / sel.count)}/tx) &nbsp;|&nbsp;
+                <strong>Áreas ejecutoras:</strong> ${sel.areas} &nbsp;|&nbsp;
+                <strong>Tasa frente a Ley N° 21.796:</strong> ${leyRef ? fmtPct(leyRef.tasa) + " (Págs. " + leyRef.pagProgramas + " PDF oficial)" : "N/D"}.
+              </p>
+            `;
+          }
+        } else {
+          spotlight.style.display = "none";
+        }
+
+        renderNivel1Chart(list);
+      }
+
+      function renderNivel1Chart(list) {
+        const svg = document.getElementById("n1-chart");
+        const data = list.length > 0 ? list : NIVEL1_DATA;
+        const rowH = 29;
+        const padTop = 26;
+        const padBottom = 34;
+        const padLeft = 275;
+        const padRight = 155;
+        const width = 920;
+        const height = padTop + data.length * rowH + padBottom;
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+        const plotW = width - padLeft - padRight;
+        const maxVal = Math.max(...NIVEL1_DATA.map((d) => d.sum));
+
+        let out = "";
+        // Background grid lines
+        [0, 0.25, 0.5, 0.75, 1].forEach((step) => {
+          const x = padLeft + plotW * step;
+          out += `<line x1="${x}" y1="${padTop - 8}" x2="${x}" y2="${height - padBottom}" stroke="#e2e8f0" stroke-width="1" />`;
+          out += `<text x="${x}" y="${height - 12}" text-anchor="middle" font-size="11" fill="#475569">${fmtShortCLP(maxVal * step)}</text>`;
+        });
+
+        // 80% Cumulative threshold marker on top axis
+        const x80 = padLeft + plotW * 0.8;
+        out += `<line x1="${x80}" y1="${padTop - 10}" x2="${x80}" y2="${height - padBottom}" stroke="#15803d" stroke-width="2" stroke-dasharray="5,4" />`;
+        out += `<text x="${x80}" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Umbral 80,00% acumulado (Top 5 = 85,18%)</text>`;
+
+        data.forEach((d, i) => {
+          const y = padTop + i * rowH;
+          const barW = Math.max(3, (d.sum / maxVal) * plotW);
+          const isSel = state.n1.selectedCap === d.capitulo;
+          const fill = isSel ? "#b45309" : (d.rank <= 5 ? "#1d4ed8" : "#64748b");
+          const labelName = d.nombre_capitulo.length > 36 ? d.nombre_capitulo.slice(0, 34) + "…" : d.nombre_capitulo;
+
+          out += `<g class="chart-bar-group" data-cap="${d.capitulo}" style="cursor:pointer;">`;
+          if (isSel) {
+            out += `<rect x="4" y="${y - 2}" width="${width - 8}" height="${rowH - 2}" rx="4" fill="#fef3c7" />`;
+          }
+          out += `<text x="${padLeft - 8}" y="${y + 16}" text-anchor="end" font-size="11.5" font-weight="${isSel || d.rank <= 5 ? "700" : "500"}" fill="#0f172a">[${d.capitulo}] ${labelName}</text>`;
+          out += `<rect x="${padLeft}" y="${y + 3}" width="${barW}" height="18" rx="3" fill="${fill}" />`;
+          out += `<text x="${padLeft + barW + 6}" y="${y + 16}" font-size="11" font-weight="700" fill="#0f172a">${fmtShortCLP(d.sum)} (${fmtPct(d.pct)})</text>`;
+          out += `</g>`;
+        });
+
+        svg.innerHTML = out;
+        svg.querySelectorAll(".chart-bar-group").forEach((g) => {
+          g.addEventListener("click", () => {
+            const c = g.getAttribute("data-cap");
+            state.n1.selectedCap = state.n1.selectedCap === c ? null : c;
+            renderNivel1();
+          });
+        });
+      }
+
+      // =========================================================================
+      // 7. RENDERIZADO NIVEL 2 (INSTITUCIÓN A: CAP. 04 ADUANAS)
+      // =========================================================================
+      function getFilteredNivel2() {
+        const q = normalizeText(state.n2.search);
+        let list = NIVEL2_DATA.filter((d) => {
+          const matchesText =
+            !q ||
+            normalizeText(d.area).includes(q) ||
+            normalizeText(d.nombre_area).includes(q);
+          if (!matchesText) return false;
+          if (state.n2.filter === "central") return d.isCentral;
+          if (state.n2.filter === "regional") return !d.isCentral;
+          return true;
+        });
+
+        const col = state.n2.sortCol;
+        const dir = state.n2.sortDir === "asc" ? 1 : -1;
+        list = [...list].sort((a, b) => {
+          if (typeof a[col] === "string") return a[col].localeCompare(b[col], "es") * dir;
+          return (a[col] - b[col]) * dir;
+        });
+        return list;
+      }
+
+      function renderNivel2() {
+        const list = getFilteredNivel2();
+        const tbody = document.getElementById("n2-tbody");
+        const emptyBox = document.getElementById("n2-empty");
+        const spotlight = document.getElementById("n2-spotlight");
+
+        tbody.innerHTML = "";
+        if (list.length === 0) {
+          emptyBox.classList.add("visible");
+          announce("Sin resultados en la tabla de áreas del Servicio Nacional de Aduanas.");
+        } else {
+          emptyBox.classList.remove("visible");
+        }
+
+        list.forEach((d) => {
+          const tr = document.createElement("tr");
+          tr.className = "selectable" + (state.n2.selectedArea === d.area ? " selected-row" : "");
+          tr.setAttribute("tabindex", "0");
+          tr.setAttribute("role", "button");
+          tr.setAttribute("aria-pressed", state.n2.selectedArea === d.area ? "true" : "false");
+
+          const toggleSelect = () => {
+            state.n2.selectedArea = state.n2.selectedArea === d.area ? null : d.area;
+            renderNivel2();
+          };
+
+          tr.addEventListener("click", toggleSelect);
+          tr.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleSelect();
+            }
+          });
+
+          const tag = d.isCentral
+            ? `<span class="badge badge-green">Nivel Central</span>`
+            : `<span class="badge">Territorial</span>`;
+
+          tr.innerHTML = `
+            <td class="center">#${d.rank}</td>
+            <td class="center"><span class="code-pill">${d.area}</span></td>
+            <td><strong>${d.nombre_area}</strong> ${tag}</td>
+            <td class="num">${fmtInt(d.count)}</td>
+            <td class="num"><strong>${fmtCLP(d.sum)}</strong></td>
+            <td class="num">${fmtPct(d.pct)}</td>
+            <td class="num">${fmtCLP(d.avg)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        if (state.n2.selectedArea) {
+          const sel = NIVEL2_DATA.find((x) => x.area === state.n2.selectedArea);
+          if (sel) {
+            spotlight.style.display = "block";
+            spotlight.innerHTML = `
+              <h4 class="callout-title">&#128269; Área Seleccionada en Cap. 04: [${sel.area}] ${sel.nombre_area} (Posición #${sel.rank} de 17)</h4>
+              <p style="margin:0; font-size:0.9rem;">
+                <strong>Pagos:</strong> ${fmtCLP(sel.sum)} (<strong>${fmtPct(sel.pct)}</strong> del Cap. 04) &nbsp;|&nbsp;
+                <strong>Transacciones:</strong> ${fmtInt(sel.count)} (${fmtPct((sel.count / TOTAL_CAP04_COUNT) * 100)} del total del capítulo) &nbsp;|&nbsp;
+                <strong>Pago promedio por transacción:</strong> ${fmtCLP(sel.avg)}/tx.
+              </p>
+            `;
+          }
+        } else {
+          spotlight.style.display = "none";
+        }
+
+        renderNivel2Chart(list);
+      }
+
+      function renderNivel2Chart(list) {
+        const svg = document.getElementById("n2-chart");
+        const data = list.length > 0 ? list : NIVEL2_DATA;
+        const rowH = 26;
+        const padTop = 22;
+        const padBottom = 32;
+        const padLeft = 285;
+        const padRight = 155;
+        const width = 920;
+        const height = padTop + data.length * rowH + padBottom;
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+        const plotW = width - padLeft - padRight;
+        const maxVal = Math.max(...data.map((d) => d.sum));
+
+        let out = "";
+        [0, 0.25, 0.5, 0.75, 1].forEach((step) => {
+          const x = padLeft + plotW * step;
+          out += `<line x1="${x}" y1="${padTop - 6}" x2="${x}" y2="${height - padBottom}" stroke="#e2e8f0" stroke-width="1" />`;
+          out += `<text x="${x}" y="${height - 10}" text-anchor="middle" font-size="11" fill="#475569">${fmtShortCLP(maxVal * step)}</text>`;
+        });
+
+        data.forEach((d, i) => {
+          const y = padTop + i * rowH;
+          const barW = Math.max(3, (d.sum / maxVal) * plotW);
+          const isSel = state.n2.selectedArea === d.area;
+          const fill = isSel ? "#b45309" : (d.isCentral ? "#0f766e" : "#3b82f6");
+          const labelName = d.nombre_area.length > 36 ? d.nombre_area.slice(0, 34) + "…" : d.nombre_area;
+
+          out += `<g class="n2-bar-group" data-area="${d.area}" style="cursor:pointer;">`;
+          if (isSel) {
+            out += `<rect x="4" y="${y - 2}" width="${width - 8}" height="${rowH - 2}" rx="4" fill="#fef3c7" />`;
+          }
+          out += `<text x="${padLeft - 8}" y="${y + 15}" text-anchor="end" font-size="11" font-weight="${isSel || d.isCentral ? "700" : "500"}" fill="#0f172a">[${d.area}] ${labelName}</text>`;
+          out += `<rect x="${padLeft}" y="${y + 3}" width="${barW}" height="16" rx="3" fill="${fill}" />`;
+          out += `<text x="${padLeft + barW + 6}" y="${y + 15}" font-size="11" font-weight="700" fill="#0f172a">${fmtShortCLP(d.sum)} (${fmtPct(d.pct)})</text>`;
+          out += `</g>`;
+        });
+
+        svg.innerHTML = out;
+        svg.querySelectorAll(".n2-bar-group").forEach((g) => {
+          g.addEventListener("click", () => {
+            const a = g.getAttribute("data-area");
+            state.n2.selectedArea = state.n2.selectedArea === a ? null : a;
+            renderNivel2();
+          });
+        });
+      }
+
+      // =========================================================================
+      // 8. RENDERIZADO COMPARACIÓN LEGAL (12 CAPÍTULOS VS. LEY N° 21.796)
+      // =========================================================================
+      function getFilteredLey() {
+        const q = normalizeText(state.ley.search);
+        let list = LEY_DATA.filter((d) => {
+          const matchesText =
+            !q ||
+            normalizeText(d.capitulo).includes(q) ||
+            normalizeText(d.nombre).includes(q) ||
+            normalizeText(d.programas).includes(q);
+          if (!matchesText) return false;
+          if (state.ley.filter === "above75") return d.tasa >= 75.0;
+          if (state.ley.filter === "below75") return d.tasa < 75.0;
+          if (state.ley.filter === "over100") return d.tasa > 100.0;
+          return true;
+        });
+
+        const col = state.ley.sortCol;
+        const dir = state.ley.sortDir === "asc" ? 1 : -1;
+        list = [...list].sort((a, b) => {
+          if (typeof a[col] === "string") return a[col].localeCompare(b[col], "es") * dir;
+          return (a[col] - b[col]) * dir;
+        });
+        return list;
+      }
+
+      function renderLey() {
+        const list = getFilteredLey();
+        const tbody = document.getElementById("ley-tbody");
+        const emptyBox = document.getElementById("ley-empty");
+
+        tbody.innerHTML = "";
+        if (list.length === 0) {
+          emptyBox.classList.add("visible");
+          announce("Sin resultados en la tabla de comparación legal.");
+        } else {
+          emptyBox.classList.remove("visible");
+        }
+
+        list.forEach((d) => {
+          const tr = document.createElement("tr");
+          tr.className = "selectable" + (state.ley.selectedCap === d.capitulo ? " selected-row" : "");
+          tr.setAttribute("tabindex", "0");
+          tr.setAttribute("role", "button");
+          tr.setAttribute("aria-pressed", state.ley.selectedCap === d.capitulo ? "true" : "false");
+
+          const toggleSelect = () => {
+            state.ley.selectedCap = state.ley.selectedCap === d.capitulo ? null : d.capitulo;
+            state.sim.capitulo = d.capitulo;
+            document.getElementById("sim-chapter").value = d.capitulo;
+            renderLey();
+            renderSimulator();
+          };
+
+          tr.addEventListener("click", toggleSelect);
+          tr.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleSelect();
+            }
+          });
+
+          const diffBadge = d.diff75 >= 0
+            ? `<span class="badge badge-green">&#9650; ${fmtSignedPP(d.diff75)}</span>`
+            : `<span class="badge badge-red">&#9660; ${fmtSignedPP(d.diff75)}</span>`;
+
+          tr.innerHTML = `
+            <td class="center"><span class="code-pill">${d.capitulo}</span></td>
+            <td>
+              <strong>${d.nombre}</strong><br />
+              <small style="color:var(--text-muted);">${d.programas}</small>
+            </td>
+            <td class="num">${fmtCLP(d.pagos)}</td>
+            <td class="num">${fmtInt(d.leyMiles)}</td>
+            <td class="num">${fmtCLP(d.leyPesos)}</td>
+            <td class="num"><strong>${fmtPct(d.tasa)}</strong></td>
+            <td class="num">${diffBadge}</td>
+            <td class="center"><small>Pág. ${d.pagResumen} / ${d.pagProgramas}</small></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        renderLeyChart(list);
+      }
+
+      function renderLeyChart(list) {
+        const svg = document.getElementById("ley-chart");
+        const data = list.length > 0 ? list : LEY_DATA;
+        const rowH = 29;
+        const padTop = 28;
+        const padBottom = 34;
+        const padLeft = 275;
+        const padRight = 135;
+        const width = 920;
+        const height = padTop + data.length * rowH + padBottom;
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+        const plotW = width - padLeft - padRight;
+        const maxRate = 120;
+
+        let out = "";
+        [0, 25, 50, 75, 100, 120].forEach((pctVal) => {
+          const x = padLeft + (pctVal / maxRate) * plotW;
+          const is75 = pctVal === 75;
+          const is100 = pctVal === 100;
+          const stroke = is75 ? "#b45309" : (is100 ? "#0f2744" : "#e2e8f0");
+          const sw = is75 || is100 ? "2" : "1";
+          const dash = is75 ? 'stroke-dasharray="5,4"' : (is100 ? 'stroke-dasharray="3,3"' : "");
+          out += `<line x1="${x}" y1="${padTop - 8}" x2="${x}" y2="${height - padBottom}" stroke="${stroke}" stroke-width="${sw}" ${dash} />`;
+          out += `<text x="${x}" y="${height - 12}" text-anchor="middle" font-size="11" font-weight="${is75 || is100 ? "700" : "400"}" fill="${stroke === "#e2e8f0" ? "#475569" : stroke}">${pctVal}%</text>`;
+        });
+
+        const x75 = padLeft + (75 / maxRate) * plotW;
+        out += `<text x="${x75}" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Referente 75,00%</text>`;
+
+        data.forEach((d, i) => {
+          const y = padTop + i * rowH;
+          const barW = Math.max(3, (Math.min(d.tasa, maxRate) / maxRate) * plotW);
+          const isSel = state.ley.selectedCap === d.capitulo;
+          const fill = isSel ? "#1d4ed8" : (d.tasa >= 75.0 ? "#15803d" : "#b91c1c");
+          const labelName = d.nombre.length > 35 ? d.nombre.slice(0, 33) + "…" : d.nombre;
+
+          out += `<g class="ley-bar-group" data-cap="${d.capitulo}" style="cursor:pointer;">`;
+          if (isSel) {
+            out += `<rect x="4" y="${y - 2}" width="${width - 8}" height="${rowH - 2}" rx="4" fill="#dbeafe" />`;
+          }
+          out += `<text x="${padLeft - 8}" y="${y + 16}" text-anchor="end" font-size="11.5" font-weight="${isSel ? "800" : "600"}" fill="#0f172a">[${d.capitulo}] ${labelName}</text>`;
+          out += `<rect x="${padLeft}" y="${y + 3}" width="${barW}" height="18" rx="3" fill="${fill}" />`;
+          out += `<text x="${padLeft + barW + 6}" y="${y + 16}" font-size="11" font-weight="700" fill="#0f172a">${fmtPct(d.tasa)} (${fmtSignedPP(d.diff75)})</text>`;
+          out += `</g>`;
+        });
+
+        svg.innerHTML = out;
+        svg.querySelectorAll(".ley-bar-group").forEach((g) => {
+          g.addEventListener("click", () => {
+            const c = g.getAttribute("data-cap");
+            state.ley.selectedCap = state.ley.selectedCap === c ? null : c;
+            state.sim.capitulo = c;
+            document.getElementById("sim-chapter").value = c;
+            renderLey();
+            renderSimulator();
+          });
+        });
+      }
+
+      // =========================================================================
+      // 9. SIMULADOR INTERACTIVO DE ESCENARIO (PARTE EN 75,00%)
+      // =========================================================================
+      function initSimulatorSelect() {
+        const sel = document.getElementById("sim-chapter");
+        sel.innerHTML = "";
+        LEY_DATA.forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d.capitulo;
+          opt.textContent = `Cap. ${d.capitulo} — ${d.nombre} (Tasa actual: ${fmtPct(d.tasa)})`;
+          sel.appendChild(opt);
+        });
+        const optAll = document.createElement("option");
+        optAll.value = "ALL";
+        optAll.textContent = "Partida 08 Total — Ministerio de Hacienda (Tasa actual: 83,36%)";
+        sel.appendChild(optAll);
+        sel.value = state.sim.capitulo;
+      }
+
+      function renderSimulator() {
+        const code = state.sim.capitulo;
+        const metaPct = state.sim.metaPct;
+        let record;
+        if (code === "ALL") {
+          record = {
+            capitulo: "08",
+            nombre: "Ministerio de Hacienda (Partida 08 Total Bruto)",
+            leyMiles: 784364970,
+            leyPesos: 784364970000,
+            pagos: TOTAL_MINISTERIO_SUM,
+            tasa: (TOTAL_MINISTERIO_SUM / 784364970000) * 100,
+            pagResumen: "252",
+            pagProgramas: "254–288"
+          };
+        } else {
+          record = LEY_DATA.find((d) => d.capitulo === code) || LEY_DATA[3];
+        }
+
+        const targetPesos = Math.round(record.leyPesos * (metaPct / 100));
+        const diffPesos = targetPesos - record.pagos;
+        const diffPP = metaPct - record.tasa;
+
+        document.getElementById("sim-slider-val").textContent = fmtPct(metaPct);
+        document.getElementById("sim-kpi-ley").textContent = fmtCLP(record.leyPesos);
+        document.getElementById("sim-kpi-ley-sub").textContent = `${fmtInt(record.leyMiles)} miles $ · Págs. ${record.pagResumen} / ${record.pagProgramas} PDF oficial`;
+
+        document.getElementById("sim-kpi-pagos").textContent = fmtCLP(record.pagos);
+        document.getElementById("sim-kpi-pagos-sub").textContent = `Tasa observada al 31/10/2026: ${fmtPct(record.tasa)}`;
+
+        document.getElementById("sim-kpi-target").textContent = fmtCLP(targetPesos);
+        document.getElementById("sim-kpi-target-sub").textContent = `Meta simulada: ${fmtPct(metaPct)} de la autorización inicial`;
+
+        const diffCard = document.getElementById("sim-kpi-diff-card");
+        diffCard.className = "kpi-card " + (diffPesos > 0 ? "amber" : "green");
+        document.getElementById("sim-kpi-diff").textContent = fmtSignedCLP(diffPesos);
+        document.getElementById("sim-kpi-diff-sub").textContent =
+          diffPesos > 0
+            ? `Brecha por desembolsar: ${fmtSignedPP(diffPP)} para alcanzar meta`
+            : `Pagos actuales superan la meta en ${fmtCLP(Math.abs(diffPesos))} (${fmtSignedPP(diffPP)})`;
+
+        // Render SVG Scenario Gauge Bar
+        const svg = document.getElementById("sim-chart");
+        const maxScale = Math.max(record.leyPesos * 1.15, record.pagos * 1.08, targetPesos * 1.08);
+        const padL = 185;
+        const padR = 165;
+        const w = 920;
+        const plotW = w - padL - padR;
+
+        const wLey = (record.leyPesos / maxScale) * plotW;
+        const wPagos = (record.pagos / maxScale) * plotW;
+        const wTarget = (targetPesos / maxScale) * plotW;
+
+        svg.innerHTML = `
+          <text x="${padL - 10}" y="30" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Ley Inicial (100,00%)</text>
+          <rect x="${padL}" y="15" width="${wLey}" height="22" rx="4" fill="#0f2744" />
+          <text x="${padL + wLey + 8}" y="30" font-size="11.5" font-weight="700" fill="#0f2744">${fmtCLP(record.leyPesos)}</text>
+
+          <text x="${padL - 10}" y="66" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Pagos CSV (${fmtPct(record.tasa)})</text>
+          <rect x="${padL}" y="51" width="${wPagos}" height="22" rx="4" fill="#0f766e" />
+          <text x="${padL + wPagos + 8}" y="66" font-size="11.5" font-weight="700" fill="#0f766e">${fmtCLP(record.pagos)}</text>
+
+          <text x="${padL - 10}" y="102" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">Meta Simulada (${fmtPct(metaPct)})</text>
+          <rect x="${padL}" y="87" width="${wTarget}" height="22" rx="4" fill="#2563eb" />
+          <text x="${padL + wTarget + 8}" y="102" font-size="11.5" font-weight="700" fill="#1d4ed8">${fmtCLP(targetPesos)} (${fmtSignedCLP(diffPesos)})</text>
+        `;
+
+        // Update analytical note
+        const note = document.getElementById("sim-analysis-note");
+        const directionTxt = diffPesos > 0
+          ? `Alcanzar una meta de <strong>${fmtPct(metaPct)}</strong> en <strong>${record.nombre}</strong> implica un desembolso adicional de <strong>${fmtCLP(diffPesos)}</strong> (${fmtSignedPP(diffPP)} respecto de los pagos acumulados al 31/10/2026).`
+          : `Con pagos acumulados de <strong>${fmtCLP(record.pagos)}</strong> (<strong>${fmtPct(record.tasa)}</strong>), <strong>${record.nombre}</strong> ya supera en <strong>${fmtCLP(Math.abs(diffPesos))}</strong> (${fmtDec(Math.abs(diffPP), 2)} pp) la meta simulada de <strong>${fmtPct(metaPct)}</strong>.`;
+
+        note.innerHTML = `
+          <p style="margin:0; font-size:0.9rem;">
+            <strong>Lectura Macroeconómica del Escenario:</strong> ${directionTxt}
+            Recuerda que esta diferencia de caja (<strong>&Delta;P<sub>i</sub> = ${fmtSignedCLP(diffPesos)}</strong>) <strong>no equivale automáticamente</strong> a un cambio de igual magnitud en el gasto público directo (<strong>&Delta;G</strong>) ni en el PIB (<strong>&Delta;Y = k<sub>G</sub> &middot; &Delta;G</strong>), pues depende de la fracción &theta;<sub>G</sub> del capítulo destinada a compras directas (Subts. 21, 22 y 29 frente a Subts. 24, 25 y 34), del momento efectivo del devengo y de las filtraciones por importaciones (<em>m</em>) e impuestos (<em>t</em>).
+          </p>
+        `;
+      }
+
+      // =========================================================================
+      // 10. DESCARGA EXACTA DE pagos_hacienda_2026.csv Y VISTA PREVIA
+      // =========================================================================
+      function buildCSVString() {
+        const header = "partida,capitulo,area,nombre_partida,nombre_capitulo,nombre_area,count,sum";
+        const body = RAW_CSV_ROWS.map((r) =>
+          [r.partida, r.capitulo, r.area, r.nombre_partida, r.nombre_capitulo, r.nombre_area, r.count, r.sum].join(",")
+        );
+        return header + "\n" + body.join("\n") + "\n";
+      }
+
+      function downloadCSV() {
+        const csvContent = buildCSVString();
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "pagos_hacienda_2026.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        announce("Descarga iniciada de pagos_hacienda_2026.csv con las 85 filas exactas.");
+      }
+
+      function renderRawPreview() {
+        const tbody = document.getElementById("raw-preview-tbody");
+        tbody.innerHTML = RAW_CSV_ROWS.map((r) => `
+          <tr>
+            <td class="center">${r.partida}</td>
+            <td class="center">${r.capitulo}</td>
+            <td class="center">${r.area}</td>
+            <td>${r.nombre_partida}</td>
+            <td>${r.nombre_capitulo}</td>
+            <td>${r.nombre_area}</td>
+            <td class="num">${fmtInt(r.count)}</td>
+            <td class="num">${fmtInt(r.sum)}</td>
+          </tr>
+        `).join("");
+      }
+
+      // =========================================================================
+      // 11. ORDENAMIENTO DE TABLAS Y EVENTOS DE RESTABLECIMIENTO
+      // =========================================================================
+      function bindTableSort(tableId, stateObj, renderFn) {
+        const table = document.getElementById(tableId);
+        const headers = table.querySelectorAll("thead th.sortable");
+        headers.forEach((th) => {
+          const activate = () => {
+            const col = th.getAttribute("data-sort");
+            if (stateObj.sortCol === col) {
+              stateObj.sortDir = stateObj.sortDir === "asc" ? "desc" : "asc";
+            } else {
+              stateObj.sortCol = col;
+              stateObj.sortDir = (col === "rank" || col === "capitulo" || col === "area" || col === "nombre_capitulo" || col === "nombre_area" || col === "nombre") ? "asc" : "desc";
+            }
+            headers.forEach((h) => {
+              const ind = h.querySelector(".sort-ind");
+              if (ind) ind.textContent = "";
+              h.removeAttribute("aria-sort");
+            });
+            const activeInd = th.querySelector(".sort-ind");
+            if (activeInd) activeInd.textContent = stateObj.sortDir === "asc" ? "▲" : "▼";
+            th.setAttribute("aria-sort", stateObj.sortDir === "asc" ? "ascending" : "descending");
+            renderFn();
+          };
+          th.addEventListener("click", activate);
+          th.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
+      }
+
+      function resetNivel1() {
+        state.n1 = { search: "", filter: "all", sortCol: "rank", sortDir: "asc", selectedCap: null };
+        document.getElementById("n1-search").value = "";
+        document.getElementById("n1-filter").value = "all";
+        renderNivel1();
+      }
+
+      function resetNivel2() {
+        state.n2 = { search: "", filter: "all", sortCol: "rank", sortDir: "asc", selectedArea: null };
+        document.getElementById("n2-search").value = "";
+        document.getElementById("n2-filter").value = "all";
+        renderNivel2();
+      }
+
+      function resetLey() {
+        state.ley = { search: "", filter: "all", sortCol: "capitulo", sortDir: "asc", selectedCap: null };
+        document.getElementById("ley-search").value = "";
+        document.getElementById("ley-filter").value = "all";
+        renderLey();
+      }
+
+      function resetSimulator() {
+        state.sim = { capitulo: "04", metaPct: 75.0 };
+        document.getElementById("sim-chapter").value = "04";
+        document.getElementById("sim-slider").value = "75";
+        document.getElementById("sim-input").value = "75.00";
+        renderSimulator();
+      }
+
+      function resetAll() {
+        resetNivel1();
+        resetNivel2();
+        resetLey();
+        resetSimulator();
+        announce("Todas las vistas, filtros y el escenario han sido restablecidos a sus valores iniciales (75,00%).");
+      }
+
+      // =========================================================================
+      // 12. INICIALIZACIÓN DE EVENT LISTENERS
+      // =========================================================================
+      document.addEventListener("DOMContentLoaded", () => {
+        // Nivel 1 controls
+        document.getElementById("n1-search").addEventListener("input", (e) => {
+          state.n1.search = e.target.value;
+          renderNivel1();
+        });
+        document.getElementById("n1-filter").addEventListener("change", (e) => {
+          state.n1.filter = e.target.value;
+          renderNivel1();
+        });
+        document.getElementById("n1-clear-sel").addEventListener("click", () => {
+          state.n1.selectedCap = null;
+          renderNivel1();
+        });
+        document.getElementById("n1-empty-reset").addEventListener("click", resetNivel1);
+        document.getElementById("btn-reset-n1").addEventListener("click", resetNivel1);
+
+        // Nivel 2 controls
+        document.getElementById("n2-search").addEventListener("input", (e) => {
+          state.n2.search = e.target.value;
+          renderNivel2();
+        });
+        document.getElementById("n2-filter").addEventListener("change", (e) => {
+          state.n2.filter = e.target.value;
+          renderNivel2();
+        });
+        document.getElementById("n2-clear-sel").addEventListener("click", () => {
+          state.n2.selectedArea = null;
+          renderNivel2();
+        });
+        document.getElementById("n2-empty-reset").addEventListener("click", resetNivel2);
+
+        // Ley controls
+        document.getElementById("ley-search").addEventListener("input", (e) => {
+          state.ley.search = e.target.value;
+          renderLey();
+        });
+        document.getElementById("ley-filter").addEventListener("change", (e) => {
+          state.ley.filter = e.target.value;
+          renderLey();
+        });
+        document.getElementById("ley-clear-sel").addEventListener("click", () => {
+          state.ley.selectedCap = null;
+          renderLey();
+        });
+        document.getElementById("ley-empty-reset").addEventListener("click", resetLey);
+        document.getElementById("btn-reset-n2-ley").addEventListener("click", () => {
+          resetNivel2();
+          resetLey();
+        });
+
+        // Simulator controls
+        initSimulatorSelect();
+        document.getElementById("sim-chapter").addEventListener("change", (e) => {
+          state.sim.capitulo = e.target.value;
+          renderSimulator();
+        });
+        document.getElementById("sim-slider").addEventListener("input", (e) => {
+          const val = parseFloat(e.target.value) || 0;
+          state.sim.metaPct = val;
+          document.getElementById("sim-input").value = val.toFixed(2);
+          renderSimulator();
+        });
+        document.getElementById("sim-input").addEventListener("input", (e) => {
+          let val = parseFloat(e.target.value);
+          if (isNaN(val) || val < 0) val = 0;
+          if (val > 150) val = 150;
+          state.sim.metaPct = val;
+          document.getElementById("sim-slider").value = Math.min(val, 120);
+          renderSimulator();
+        });
+        document.querySelectorAll(".sim-preset").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = parseFloat(btn.getAttribute("data-val"));
+            state.sim.metaPct = val;
+            document.getElementById("sim-slider").value = Math.min(val, 120);
+            document.getElementById("sim-input").value = val.toFixed(2);
+            renderSimulator();
+          });
+        });
+        document.getElementById("btn-reset-sim").addEventListener("click", resetSimulator);
+
+        // Findings jump buttons
+        document.querySelectorAll(".jump-cap").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = btn.getAttribute("data-cap");
+            resetNivel1();
+            state.n1.selectedCap = c;
+            renderNivel1();
+            document.getElementById("sec-nivel1").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+        document.querySelectorAll(".jump-area").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const a = btn.getAttribute("data-area");
+            resetNivel2();
+            state.n2.selectedArea = a;
+            renderNivel2();
+            document.getElementById("sec-nivel2-ley").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+        document.querySelectorAll(".jump-ley").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = btn.getAttribute("data-cap");
+            resetLey();
+            state.ley.selectedCap = c;
+            renderLey();
+            document.getElementById("ley-table").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+
+        // Global Reset & CSV Download buttons
+        document.getElementById("btn-reset-all").addEventListener("click", resetAll);
+        document.getElementById("btn-download-csv-top").addEventListener("click", downloadCSV);
+        document.getElementById("btn-download-csv-sec6").addEventListener("click", downloadCSV);
+
+        // Bind Table Sorting
+        bindTableSort("n1-table", state.n1, renderNivel1);
+        bindTableSort("n2-table", state.n2, renderNivel2);
+        bindTableSort("ley-table", state.ley, renderLey);
+
+        // Initial Renders
+        renderNivel1();
+        renderNivel2();
+        renderLey();
+        renderSimulator();
+        renderRawPreview();
+      });
+    })();
+  </script>
+</body>
+</html>
